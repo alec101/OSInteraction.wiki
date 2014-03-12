@@ -2,7 +2,9 @@ Welcome to the OSInteraction wiki!
 
 What is OSInteraction:
 ----------------------
+  It is some kind of wrapper? Basically it is what it is called "Operating System Interaction". When you write a program using OSI, it is automatically ported to all OS-es. It has similarities with SDL, but many nice features that SDL does not have.
 
+SOME features:
 * Use the same code for all 3 big OS-es, WIN/MAC/LINUX (looking forward to PS4/XBOX)
 * Create an OpenGL window, with the same function call, on all operating systems. This window can be full screen, fullscreen window or spam on MULTIPLE MONITORS
 * Create as many windows as you wish on ANY NUMBER OF MONITORS. If the user has multiple graphics cards, creating a window on each monitor, makes possible to use all cards to draw with OpenGL (spanning a window on multiple monitors only uses 1 graphics card, i found, in my research).
@@ -12,6 +14,7 @@ What is OSInteraction:
 * OSDisplay: it reads every monitor data: you have the number of monitors, every resolution size that each monitor supports, each frequency, etc. Data is very easy to access, ofc
 * High performance timers for all OS-es (same function names, same variable outputs).
 * OpenGL functions that have different usage mode/names under each OS, are nicely combined under 1 function. (ex: call glMakeCurrent(....), witch knows to call wglMakeCurrent under WIN, glxMakeCurrent under LINUX, blaBlaBla under MAC)
+
 
 This project is optimized for games and opengl applications.
 
