@@ -4,6 +4,12 @@ What is OSInteraction:
 ----------------------
   It is some kind of wrapper? Basically it is what it is called "Operating System Interaction". When you write a program using OSI, it is automatically ported to all OS-es. It has similarities with SDL, but many nice features that SDL does not have.
 
+This project is optimized for games and opengl applications.
+
+SPEED / SIMPLICITY / SMALL SIZE were/are the main driving forces used in creating this project.
+
+Everything is highly commented, so learning / understanding / copying from it, is very easy.
+
 SOME features:
 --------------
 * Use the same code for all 3 big OS-es, WIN/MAC/LINUX (looking forward to PS4/XBOX)
@@ -17,11 +23,7 @@ SOME features:
 * OpenGL functions that have different usage mode/names under each OS, are nicely combined under 1 function. (ex: call glMakeCurrent(....), witch knows to call wglMakeCurrent under WIN, glxMakeCurrent under LINUX, blaBlaBla under MAC)
 
 
-This project is optimized for games and opengl applications.
 
-SPEED / SIMPLICITY / SMALL SIZE were/are the main driving forces used in creating this project.
-
-Everything is highly commented, so learning / understanding / copying from it, is very easy.
 
 
 
