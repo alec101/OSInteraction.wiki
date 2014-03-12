@@ -5,4 +5,20 @@ What is OSInteraction:
 
 * Use the same code for all 3 big OS-es, WIN/MAC/LINUX (looking forward to PS4/XBOX)
 * Create an OpenGL window, with the same function call, on all operating systems. This window can be full screen, fullscreen window or spam on MULTIPLE MONITORS
-* Create as many windows as you wish on ANY NUMBER OF MONITORS. Current games/ programs have very poor or not existential multi-monitor support. 
+* Create as many windows as you wish on ANY NUMBER OF MONITORS. If the user has multiple graphics cards, creating a window on each monitor, makes possible to use all cards to draw with OpenGL (spanning a window on multiple monitors only uses 1 graphics card, i found, in my research).
+* Joystick/ Gamepad (every kind) / GameWheel support, for all OS-es, with almost all driver types (XInput, DirectInput, linux joystick.h method, etc)
+* Keyboard class: should work ( :) ) on all keyboards in the world; key press history with time @ press& release (this was designed so it is possible to make a Mortal Kombat style game); a buffer for typed characters & many more things (usually everything you need from a keyboard)
+* Mouse: multiple ways to update internal variables - OS events (default) usually the best way, it has the most features - or just call an update() function (some features just need to be taken from OS events tho); ofc, has many usefull variables (time @ last button release&press, etc)
+* OSDisplay: it reads every monitor data: you have the number of monitors, every resolution size that each monitor supports, each frequency, etc. Data is very easy to access, ofc
+* High performance timers for all OS-es (same function names, same variable outputs).
+* OpenGL functions that have different usage mode/names under each OS, are nicely combined under 1 function. (ex: call glMakeCurrent(....), witch knows to call wglMakeCurrent under WIN, glxMakeCurrent under LINUX, blaBlaBla under MAC)
+
+This project is optimized for games and opengl applications.
+
+SPEED / SIMPLICITY / SMALL SIZE were/are the main driving forces used in creating this project.
+
+Everything is highly commented, so learning / understanding / copying from it, is very easy.
+
+
+
+
