@@ -14,7 +14,7 @@ SOME features:
 --------------
 * Use the same code for all 3 big OS-es, WIN/MAC/LINUX (looking forward to PS4/XBOX)
 * Create an OpenGL window, with the same function call, on all operating systems. This window can be full screen, fullscreen window or spam on MULTIPLE MONITORS
-* Create as many windows as you wish on ANY NUMBER OF MONITORS. If the user has multiple graphics cards, creating a window on each monitor, makes possible to use all cards to draw with OpenGL (spanning a window on multiple monitors only uses 1 graphics card, i found, in my research).
+* Create as many windows as you wish on ANY NUMBER OF MONITORS. If the user has multiple graphics cards, creating a window on each monitor, makes possible to use all cards to draw with OpenGL (spanning a window on multiple monitors only uses 1 graphics card, i found, in my research). Imagine a strategy game: on one monitor you have the map, on the other, building factories, etc... don't know why so very few games use this kind of feature.
 * Joystick/ Gamepad (every kind) / GameWheel support, for all OS-es, with almost all driver types (XInput, DirectInput, linux joystick.h method, etc)
 * Keyboard class: should work ( :) ) on all keyboards in the world; key press history with time @ press& release (this was designed so it is possible to make a Mortal Kombat style game); a buffer for typed characters & many more things (usually everything you need from a keyboard)
 * Mouse: multiple ways to update internal variables - OS events (default) usually the best way, it has the most features - or just call an update() function (some features just need to be taken from OS events tho); ofc, has many usefull variables (time @ last button release&press, etc)
