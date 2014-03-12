@@ -21,7 +21,7 @@ SOME features:
 * OSDisplay: it reads every monitor data: you have the number of monitors, every resolution size that each monitor supports, each frequency, etc. Data is very easy to access, ofc
 * High performance timers for all OS-es (same function names, same variable outputs).
 * OpenGL functions that have different usage mode/names under each OS, are nicely combined under 1 function. (ex: call glMakeCurrent(....), witch knows to call wglMakeCurrent under WIN, glxMakeCurrent under LINUX, blaBlaBla under MAC)
-
+* Tons of other nice stuff. If this project will become popular the wiki might be expanded with more exact documentation.
 
 
 
