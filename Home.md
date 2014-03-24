@@ -13,6 +13,16 @@ SPEED / SIMPLICITY / SMALL SIZE were/are the main driving forces used in creatin
 
 Everything is highly commented, so learning / understanding / copying from it, is very easy.
 
+Usage examples:
+---------------
+* display.populate() -> it reads every monitor data the computer has: 'populates' resolutions/frequencies, everything. just 1 line!
+* osi.createWindow(....) -> create an OpenGL window, in every possible way: windowed / fullscreen / fullscreen window/ or a window that spans on all monitors. You can create any number of windows, (1 per monitor, or multiple small windows if you want). You can use all graphics cards if you create a fullscreen window per monitor.
+* osi.checkMsg() -> checks OS events, key inputs, gamepad movements, alt-tabs, everything, again, in just 1 line!
+* Input class (global variable 'in') -> holds keyboard, mouse, joysticks, gamepads, gamewheels data/ data changes. It handles keyboard character input in unicode (should work on any keyboard on earth). Everything is updated using osi.checkMsg(), you just read what you need from it. It can be configured to update every HID manually (in a loop or something). EX: in.m.x holds mouse x coordonate ( 'in' is the Input class, 'm' is the mouse subclass, 'x' is a simple integer that holds the x coordonate value - i like things simple :) )
+
+
+
+
 SOME features:
 --------------
 * Use the same code for all 3 big OS-es, WIN/MAC/LINUX (looking forward to PS4/XBOX)
@@ -27,7 +37,7 @@ SOME features:
 * Tons of other nice stuff. If this project will become popular the wiki might be expanded with more exact documentation.
 
 
-
+Licence: http://unlicense.org/ - so if you have the urge to wipe the floor with it, you can legally do it!
 
 
 
