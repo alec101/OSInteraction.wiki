@@ -13,7 +13,7 @@ SPEED / SIMPLICITY / SMALL SIZE were/are the main driving forces used in creatin
 
 Everything is highly commented, so learning / understanding / copying from it, is very easy.
 
-Usage examples:
+Highlights:
 ---------------
 * display.populate() -> it reads every monitor data the computer has: 'populates' resolutions/frequencies, everything. just 1 line!
 * osi.createWindow(....) -> create an OpenGL window, in every possible way: windowed / fullscreen / fullscreen window/ or a window that spans on all monitors. You can create any number of windows, (1 per monitor, or multiple small windows if you want). You can use all graphics cards if you create a fullscreen window per monitor.
