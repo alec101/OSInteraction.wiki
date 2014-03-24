@@ -33,7 +33,7 @@ SOME features:
 * Mouse: multiple ways to update internal variables - OS events (default) usually the best way, it has the most features - or just call an update() function (some features just need to be taken from OS events tho); ofc, has many useful variables (time @ last button release&press, etc)
 * OSDisplay: it reads every monitor data: you have the number of monitors, every resolution size that each monitor supports, each frequency, etc. Data is very easy to access, ofc
 * High performance timers for all OS-es (same function names, same variable outputs).
-* OpenGL functions that have different usage mode/names under each OS, are nicely combined under 1 function. (ex: call glMakeCurrent(....), witch knows to call wglMakeCurrent under WIN, glxMakeCurrent under LINUX, blaBlaBla under MAC)
+* OpenGL functions that have different usage mode/names under each OS, are nicely combined under 1 function. (ex: call glMakeCurrent(....), wich knows to call wglMakeCurrent under WIN, glxMakeCurrent under LINUX, blaBlaBla under MAC)
 * Tons of other nice stuff. If this project will become popular the wiki might be expanded with more exact documentation.
 
 
