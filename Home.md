@@ -37,7 +37,7 @@ Usage highlights:
 
 
 
-Licence: http://unlicense.org/ - so if you have the urge to wipe the floor with it, you can legally do it!
+Licence: http://unlicense.org/ - so if you have the urge to wipe the floor with this code, you can legally do it!
 
 
 
