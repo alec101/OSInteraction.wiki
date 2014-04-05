@@ -1,4 +1,3 @@
-Joystick class
--------------
+
 
 tests
