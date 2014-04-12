@@ -35,4 +35,8 @@ void getNanosecs(uint64 *out) / void getMicrosecs(uint64 *out) / void getMillise
 * [MAC] - using mach.h
 
 
- 
+void exit(int retVal)
+---------------------
+  Basically the normal exit(int) function, but on some operating systems it is named differently, so calling this function will make life easyer
+
+
