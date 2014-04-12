@@ -22,13 +22,20 @@
 Let's analyze each line:
 
 `#include "../OSInteraction/source/pch.h"` - will include every header needed by osi
+
 `osi.display.populate(&osi);` - this reads every monitor the system has, checks every resolution it supports, basically everything linked to displays
+
 `osi.createGLWindow(&osi.win[0], &osi.display.monitor[0], "Win 0", 400, 400, 32, 1);` - creates an OpenGL window (osi.win[0]) on monitor 0. Window will have the size of 400x400 and oGL will use 32 bits per pixel for the window draws. The last parameter sets the window 'mode' as 1, which is 'windowed' (2 is fullscreen, 3 is fullscreen window, 4 will span the window on all monitors the system has)
+
 `in.init();` - initializes the Input class, which handles every HID (mouse, keyboard, joysticks, gamepads, gamewheels). It must be called after the main window is created
 
 The next lines are in the 'main program loop':
+
 `osi.checkMSG();` - checks every message / event that is sent by the system (alt-tabs, updates mouse position, keyboard keys, everything)
+
 `in.update();` - updates every HID (buttons / axis changes for joysticks etc) 
+
 `if(in.k.key[in.Kv.esc]) break;` - checks if escape key is pressed. If it is, breaks from the main program loop so it exits the program.
+
 
  
