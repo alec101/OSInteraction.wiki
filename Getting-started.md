@@ -58,5 +58,5 @@ Character input is handled by Input::Keyboard class too (`in.k`) **LINK REQUIRED
 
 Keyboard key codes are in Input::Kv struct (`in.Kv`) **LINK REQUIRED** 
 
-General useful / utility functions are handled by OSInteraction class (`osi') **LINK REQUIRED** 
+General useful / utility functions are handled by OSInteraction class (`osi`) **LINK REQUIRED** 
 
