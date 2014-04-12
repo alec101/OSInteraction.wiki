@@ -44,17 +44,19 @@ The next lines are in the 'main program loop':
 
   The next part is knowing where / how to read keyboard keys / mouse position / different functions work and what they do, etc
  
-Keyboard is handled by Input::Keyboard class (in.k) **LINK REQUIRED** 
+Keyboard is handled by Input::Keyboard class (`in.k`) **LINK REQUIRED** 
 
-Mouse is handled by Input::Mouse class (in.m) **LINK REQUIRED** 
+Mouse is handled by Input::Mouse class (`in.m`) **LINK REQUIRED** 
 
-Joysticks / Gamepads / Gamewheel are handled by Input class (in.j[], in.gp[], in.gw[]) **LINK REQUIRED** 
+Joysticks / Gamepads / Gamewheel are handled by Input class (`in.j[], in.gp[], in.gw[]`) **LINK REQUIRED** 
 
-Monitor data is handled by Display class (osi.display) (this includes resolution changes for monitors) **LINK REQUIRED** 
+Monitor data is handled by Display class (`osi.display`) (this includes resolution changes for monitors) **LINK REQUIRED** 
 
-Window data is handled by Window class (osi.win[]) **LINK REQUIRED** 
+Window data is handled by Window class (`osi.win[]`) **LINK REQUIRED** 
 
-Character input is handled by Input::Keyboard class too (in.k) **LINK REQUIRED** 
+Character input is handled by Input::Keyboard class too (`in.k`) **LINK REQUIRED** 
 
-Keyboard key codes are in Input::Kv struct (in.Kv) **LINK REQUIRED** 
+Keyboard key codes are in Input::Kv struct (`in.Kv`) **LINK REQUIRED** 
+
+General useful / utility functions are handled by OSInteraction class (`osi') **LINK REQUIRED** 
 
