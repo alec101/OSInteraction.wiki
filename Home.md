@@ -3,6 +3,8 @@ Welcome to the OSInteraction wiki!
 It uses some classes from https://github.com/alec101/-utilClasses
 -----------------------------------------------------------------
 
+[Getting Started](https://github.com/alec101/OSInteraction/wiki/Getting-started)
+
 What is OSInteraction:
 ----------------------
   It is some kind of wrapper? Basically it is what it is called: "Operating System Interaction". When you write a program using OSI, it is automatically ported to all OS-es. It has similarities with SDL, but many nice features that SDL does not have.
