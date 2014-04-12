@@ -37,7 +37,21 @@ The next lines are in the 'main program loop':
 
 `if(in.k.key[in.Kv.esc]) break;` - checks if escape key is pressed. If it is, breaks from the main program loop so it exits the program.
 
-  This is _everything_ you need to know about the way OSInteraction works :)
+###This is _everything_ you need to know about the way OSInteraction works :)
 
   The next part is knowing where / how to read keyboard keys / mouse position / different functions work and what they do, etc
  
+Keyboard is handled by Input::Keyboard class (in.k) **LINK REQUIRED** 
+
+Mouse is handled by Input::Mouse class (in.m) **LINK REQUIRED** 
+
+Joysticks / Gamepads / Gamewheel are handled by Input class (in.j[], in.gp[], in.gw[]) **LINK REQUIRED** 
+
+Monitor data is handled by Display class (osi.display) (this includes resolution changes for monitors) **LINK REQUIRED** 
+
+Window data is handled by Window class (osi.win[]) **LINK REQUIRED** 
+
+Character input is handled by Input::Keyboard class too (in.k) **LINK REQUIRED** 
+
+Keyboard key codes are in Input::Kv struct (in.Kv) **LINK REQUIRED** 
+
