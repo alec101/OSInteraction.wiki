@@ -7,4 +7,29 @@ It uses some classes from https://github.com/alec101/-utilClasses
 
 ###[Getting Started](https://github.com/alec101/OSInteraction/wiki/Getting-started)
 
+#Class list:
+
+## OSInteraction
+ 
+###Overview
+
+###Members
+
+###Member functions
+
+## Display
+
+###Overview
+
+###Members
+
+###Member functions
+
+## Input
+
+###Overview
+
+###Members
+
+###Member functions
 
