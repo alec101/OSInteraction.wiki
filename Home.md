@@ -1,7 +1,9 @@
 Welcome to the OSInteraction wiki!
 
-It uses some classes from https://github.com/alec101/-utilClasses
+###It uses some classes from https://github.com/alec101/-utilClasses
 -----------------------------------------------------------------
+
+***
 
 ###[What is OSInteraction?](https://github.com/alec101/OSInteraction/wiki/What-Is-OSInteraction-&-Features)
 
@@ -13,9 +15,39 @@ It uses some classes from https://github.com/alec101/-utilClasses
  
 ###Overview
 
+The 'core' of this project. General functions, OpenGL functions that have OS specific names/parameters, high performance timers, important program flags, etc.
+
 ###Members
+* string path
+* OSIDisplay display
+* OSIWindow win[]
+* OSIWindow *primWin
+* uint64 present
+* uint64 eventTime
+* struct OSIFlags
 
 ###Member functions
+* bool checkMSG()
+* void startThread(void (void *))
+* bool createGLWindow(OSIWindow *w, OSIMonitor *m, string name, int dx, int dy, int8 bpp, int8 mode, short freq= 0)
+* bool killGLWindow(OSIWindow *w)
+* bool primaryGLWindow(string name, int dx, int dy, int8 bpp, int8 mode, short freq= 0)
+* bool primaryGLWindow()
+* bool killPrimaryGLWindow()
+* void setProgramIcon(string file)
+* void getNanosecs(uint64 *out)
+* void getMicrosecs(uint64 *out)
+* void getMillisecs(uint64 *out)
+* void getClocks(uint64 *out) WIP - might get wiped
+* void clocks2nanosecs(uint64 *out) WIP - might get wiped
+* void clocks2microsecs(uint64 *out)
+* void clocks2millisecs(uint64 *out)
+* void exit(int retVal)
+* void swapBuffers(OSIWindow *w)
+* void swapPrimaryBuffers()
+* bool glMakeCurrent(OSIWindow *w)
+* bool glCreateRenderer(OSIWindow *w) WIP
+* bool glDestroyRenderer(OSIWindow *w) WIP
 
 ## Display
 
