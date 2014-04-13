@@ -90,4 +90,11 @@ This class holds together every human-interface-device (HID): mouse, keyboard, j
 * struct InputNumbers {..} nr
               
 ###Member functions
+* bool init(int mMode= 1, int kMode= 1)
+* void populate(bool scanMouseKeyboard= false)
+* void update()
+* void resetPressedButtons()
+
+
+
 
