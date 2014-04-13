@@ -52,6 +52,7 @@ The 'core' of this project. General functions, OpenGL functions that have OS spe
 ## Display
 
 ###Overview
+It handles everything about monitors - number of monitors, resolutions each monitor supports, frequencies, position on the 'virtual desktop' and functions to change monitor resolution.
 
 ###Members
 
