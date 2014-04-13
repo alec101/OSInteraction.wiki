@@ -55,8 +55,25 @@ The 'core' of this project. General functions, OpenGL functions that have OS spe
 It handles everything about monitors - number of monitors, resolutions each monitor supports, frequencies, position on the 'virtual desktop' and functions to change monitor resolution.
 
 ###Members
+* short nrMonitors
+*  short nrCards WIP
+*  short vx0, vy0, vdx, vdy 
+* OSIMonitor *monitor
+* OSIMonitor *primary
+* chainList renderer WIP
+* Renderer rData WIP
 
 ###Member functions
+void populate(OSInteraction *t)
+bool changeRes(OSIWindow *w, OSIMonitor *m, short dx, short dy, int8 bpp, short freq= 0)
+ void restoreRes(OSIWindow *w, OSIMonitor *m)
+ void restoreAllRes()
+  bool changePrimary(short dx, short dy, int8 bpp, short freq= 0)
+  void restorePrimary();
+
+  bool isRendererInUse(uint glRender);  /// WIP check if the renderer is in use on other windows (if not in use anymore, it can be destroyed)
+ 
+
 
 ## Input
 
