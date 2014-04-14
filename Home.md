@@ -34,7 +34,7 @@ The 'core' of this project. General functions, OpenGL functions that have OS spe
 * [primaryGLWindow()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-2)
 * [primaryGLWindow()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-2)
 * [killPrimaryGLWindow()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-2)
-* [setProgramIcon()(https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-1)
+* [setProgramIcon()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-1)
 * [getNanosecs()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-1)
 * [getMicrosecs()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-1)
 * [getMillisecs()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-1)
