@@ -27,22 +27,22 @@ The 'core' of this project. General functions, OpenGL functions that have OS spe
 * struct OSIFlags
 
 ###Member functions
-* bool checkMSG()
-* void startThread(void (void *))
-* bool createGLWindow(OSIWindow *w, OSIMonitor *m, string name, int dx, int dy, int8 bpp, int8 mode, short freq= 0)
-* bool killGLWindow(OSIWindow *w)
-* bool primaryGLWindow(string name, int dx, int dy, int8 bpp, int8 mode, short freq= 0)
-* bool primaryGLWindow()
-* bool killPrimaryGLWindow()
-* void setProgramIcon(string file)
-* void getNanosecs(uint64 *out)
-* void getMicrosecs(uint64 *out)
-* void getMillisecs(uint64 *out)
-* void getClocks(uint64 *out) WIP - might get wiped
-* void clocks2nanosecs(uint64 *out) WIP - might get wiped
-* void clocks2microsecs(uint64 *out)
-* void clocks2millisecs(uint64 *out)
-* void exit(int retVal)
+* [checkMSG()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-1)
+* [startThread()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-1)
+* [createGLWindow()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-1)
+* [killGLWindow()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-1)
+* [primaryGLWindow(string name, int dx, int dy, int8 bpp, int8 mode, short freq= 0)
+* [primaryGLWindow()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-1)
+* [killPrimaryGLWindow()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-1)
+* [setProgramIcon()(https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-1)
+* [getNanosecs()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-1)
+* [getMicrosecs()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-1)
+* [getMillisecs()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-1)
+* [getClocks(uint64 *out) WIP - might get wiped
+* [clocks2nanosecs(uint64 *out) WIP - might get wiped
+* [clocks2microsecs(uint64 *out)
+* [clocks2millisecs(uint64 *out)
+* [exit()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-1)
 * void swapBuffers(OSIWindow *w)
 * void swapPrimaryBuffers()
 * bool glMakeCurrent(OSIWindow *w)
