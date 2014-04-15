@@ -18,13 +18,13 @@ Welcome to the OSInteraction wiki!
 The 'core' of this project. General functions, OpenGL functions that have OS specific names/parameters, high performance timers, important program flags, etc.
 
 ###Members
-* string path
+* [path](https://github.com/alec101/OSInteraction/wiki/OSInteraction::path)
 * OSIDisplay display
 * OSIWindow win[]
 * OSIWindow *primWin
-* uint64 present
-* uint64 eventTime
-* struct OSIFlags
+* [present](https://github.com/alec101/OSInteraction/wiki/OSInteraction::present-&-OSInteraction::eventTime)
+* [eventTime](https://github.com/alec101/OSInteraction/wiki/OSInteraction::present-&-OSInteraction::eventTime)
+* [flags struct](https://github.com/alec101/OSInteraction/wiki/OSInteraction::flags-struct)
 
 ###Member functions
 * [checkMSG()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-1)
