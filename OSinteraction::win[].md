@@ -4,6 +4,8 @@
 
 The first one, **osi.win[0], is a special window, the primary window**. This primary window MUST be created, using osi.createGLwindow() function. It should be the main window of the program. If other windows are created, osi.win[0] **must be created first**.
 
+**osi.primWin** simply points to osi.win[0], the primary window.
+
 ###OSIWindow class members
 
 _string name_ - Name of the window. It will be displayed in the title bar and task bar of the operating system. This name will be updated when osi.createGLwindow() will be called.
