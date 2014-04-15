@@ -20,8 +20,8 @@ The 'core' of this project. General functions, OpenGL functions that have OS spe
 ###Members
 * [path](https://github.com/alec101/OSInteraction/wiki/OSInteraction::path)
 * OSIDisplay display
-* OSIWindow win[]
-* OSIWindow *primWin
+* [OSIWindow win[]](https://github.com/alec101/OSInteraction/wiki/OSinteraction::win%5B%5D)
+* [primWin](https://github.com/alec101/OSInteraction/wiki/OSinteraction::win%5B%5D)
 * [present](https://github.com/alec101/OSInteraction/wiki/OSInteraction::present-&-OSInteraction::eventTime)
 * [eventTime](https://github.com/alec101/OSInteraction/wiki/OSInteraction::present-&-OSInteraction::eventTime)
 * [flags struct](https://github.com/alec101/OSInteraction/wiki/OSInteraction::flags-struct)
