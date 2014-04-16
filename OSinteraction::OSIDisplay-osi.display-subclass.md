@@ -1,1 +1,4 @@
-OSIDisplay holds data on every monitor connected to the system: every resolution size, every frequency each monitor supports
+OSIDisplay holds data on every monitor connected to the system: every resolution size, every frequency each monitor supports, the number of monitors and most importantly osi.display.changeRes() function, which handles monitor resolution changes.
+
+###OSIDisplay members:
+* _void populate()_ - This is one of the most important functions in OSi. It **must** be called at program start, before any window creation or resolution change request. osi.display.poplate() will scan each monitor that is connected to the system for all the data that can be gathered on them, storing everything in OSIDisplay's various variables. 
