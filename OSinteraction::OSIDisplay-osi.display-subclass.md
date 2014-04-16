@@ -5,4 +5,9 @@ OSIDisplay holds data on every monitor connected to the system: every resolution
 * _short nrMonitors_ - The number of monitors found on the system. osi.display.monitor[] array size depends on this number. Use this variable, but **do not change it**.
 * _short vx0, vy0, vdx, vdy_ - The size of the virtual desktop. _vdx_ is the width and _vdy_ the height. _vx0_ and _vy0_ are leftmost and bottommost points of the virtual desktop. Every monitor position is inside the virtual desktop boundaries.
 * _OSIMonitor *monitor array_ - All the monitor data is stored in this array of OSIMonitor classes. The size of the array is osi.display.nrMonitors. Check [OSIDisplay::OSIMonitor class](https://github.com/alec101/OSInteraction/wiki/OSIMonitor-class) for description on each member.
-
+* _OSIMonitor *primary_ - This will point to the OSIMonitor that is the primary monitor (usually the monitor that is on position 0x, 0y)
+* _bool changeRes(..)_ - Handles monitor resolution changes. check [OSIDisplay::changeRes() page]. Click on name for more info.
+* _void restoreRes(..)_ - Restores a monitor resolution to it's initial state (before program start). Click on name for more info.
+* _void restoreAllRes()_ - Restores all monitors to their initial state (before program start). Click on name for more info.
+* _bool changePrimary(..)_ - Changes resolution of the primary monitor. Click on name for more info.
+* _void restorePrimary()_ - Restores primary monitor to it's initial resolution.
