@@ -1,0 +1,1 @@
+OSIDisplay holds data on every monitor connected to the system: every resolution size, every frequency each monitor supports
