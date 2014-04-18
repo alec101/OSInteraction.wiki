@@ -7,7 +7,7 @@ OSIDisplay holds data on every monitor connected to the system: every resolution
 * _OSIMonitor *monitor array_ - All the monitor data is stored in this array of OSIMonitor classes. The size of the array is osi.display.nrMonitors. Check [OSIDisplay::OSIMonitor class](https://github.com/alec101/OSInteraction/wiki/OSIMonitor-class) for description on each member.
 * _OSIMonitor *primary_ - This will point to the OSIMonitor that is the primary monitor (usually the monitor that is on position 0x, 0y)
 * [_bool changeRes(..)_](https://github.com/alec101/OSInteraction/wiki/OSDisplay::changeRes(..)-Resolution-change-functions) - Handles monitor resolution changes. check [OSIDisplay::changeRes() page]. Click on name for more info.
-* _void restoreRes(..)_ - Restores a monitor resolution to it's initial state (before program start). Click on name for more info.
-* _void restoreAllRes()_ - Restores all monitors to their initial state (before program start). Click on name for more info.
-* _bool changePrimary(..)_ - Changes resolution of the primary monitor. Click on name for more info.
-* _void restorePrimary()_ - Restores primary monitor to it's initial resolution.
+* [_void restoreRes(..)_](https://github.com/alec101/OSInteraction/wiki/OSDisplay::changeRes(..)-Resolution-change-functions) - Restores a monitor resolution to it's initial state (before program start). Click on name for more info.
+* [_void restoreAllRes()_](https://github.com/alec101/OSInteraction/wiki/OSDisplay::changeRes(..)-Resolution-change-functions) - Restores all monitors to their initial state (before program start). Click on name for more info.
+* [_bool changePrimary(..)_](https://github.com/alec101/OSInteraction/wiki/OSDisplay::changeRes(..)-Resolution-change-functions) - Changes resolution of the primary monitor. Click on name for more info.
+* [_void restorePrimary()_](https://github.com/alec101/OSInteraction/wiki/OSDisplay::changeRes(..)-Resolution-change-functions) - Restores primary monitor to it's initial resolution.
