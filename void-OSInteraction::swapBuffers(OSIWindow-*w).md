@@ -2,3 +2,5 @@
 
 * _OSIWindow *w_ - The window that will swap buffers.
 
+### void OSInteraction::swapPrimaryBuffers()
+  Swaps front and back buffers of the primary window (osi.win[0] or osi.primWin). Calls osi.swapBuffers(osi.primWin).
