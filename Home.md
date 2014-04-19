@@ -40,12 +40,12 @@ The 'core' of this project. General functions, OpenGL functions that have OS spe
 * [getMillisecs()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-1)
 * [getClocks(uint64 *out) WIP - might get wiped
 * [clocks2nanosecs(uint64 *out) WIP - might get wiped
-* [clocks2microsecs(uint64 *out)
-* [clocks2millisecs(uint64 *out)
+* [clocks2microsecs(uint64 *out) WIP
+* [clocks2millisecs(uint64 *out) WIP
 * [exit()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-1)
-* void swapBuffers(OSIWindow *w)
-* void swapPrimaryBuffers()
-* bool glMakeCurrent(OSIWindow *w)
+* [void swapBuffers(OSIWindow *w)](https://github.com/alec101/OSInteraction/wiki/void-OSInteraction::swapBuffers(OSIWindow-*w))
+* [void swapPrimaryBuffers()](https://github.com/alec101/OSInteraction/wiki/void-OSInteraction::swapBuffers(OSIWindow-*w))
+* [bool glMakeCurrent(OSIWindow *w)](https://github.com/alec101/OSInteraction/wiki/OSInteraction::glMakeCurrent(OSIWindow-*w))
 * bool glCreateRenderer(OSIWindow *w) WIP
 * bool glDestroyRenderer(OSIWindow *w) WIP
 
