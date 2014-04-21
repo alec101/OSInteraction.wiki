@@ -46,17 +46,17 @@ The next lines are in the 'main program loop':
  
 Keyboard is handled by Input::Keyboard class (`in.k`) **LINK REQUIRED** 
 
-Mouse is handled by Input::Mouse class (`in.m`) **LINK REQUIRED** 
+Mouse is handled by [Input::Mouse class](https://github.com/alec101/OSInteraction/wiki/Mouse-class) (`in.m`)
 
 Joysticks / Gamepads / Gamewheel are handled by Input class (`in.j[], in.gp[], in.gw[]`) **LINK REQUIRED** 
 
-Monitor data is handled by Display class (`osi.display`) (this includes resolution changes for monitors) **LINK REQUIRED** 
+Monitor data is handled by [Display class](https://github.com/alec101/OSInteraction/wiki/OSinteraction::OSIDisplay-osi.display-subclass) (`osi.display`) (this includes resolution changes for monitors)
 
-Window data is handled by Window class (`osi.win[]`) **LINK REQUIRED** 
+Window data is handled by [Window class](https://github.com/alec101/OSInteraction/wiki/OSinteraction::win%5B%5D) (`osi.win[]`)  
 
 Character input is handled by Input::Keyboard class too (`in.k`) **LINK REQUIRED** 
 
 Keyboard key codes are in Input::Kv struct (`in.Kv`) **LINK REQUIRED** 
 
-General useful / utility functions are handled by OSInteraction class (`osi`) **LINK REQUIRED** 
+General useful / utility functions are handled by [OSInteraction class](https://github.com/alec101/OSInteraction/wiki/OSInteraction-class) (`osi`)
 
