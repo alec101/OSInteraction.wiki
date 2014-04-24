@@ -18,9 +18,19 @@
 * `bool checked` - This is a utility flag. It is set initially to false. The programmer uses it how he sees fit - set it to true when it is 'read'. This checked variable is **also updated** to false when the key is **released**.
 * `uint64 timeDown, timeUp, timeDT` - The times when the key was pressed (`timeDown`), when it was depressed (`timeUp`) and the delta time (`timeDT`)- the difference between the two. If `timeUp` is 0, the key is **still pressed**. `checked` variable will be updated to false when the key will be depressed.
     
-    KeyPressed(const KeyPressed &o): code(o.code), checked(o.checked), timeDown(o.timeDown), timeUp(o.timeUp), timeDT(o.timeDT) {};
-    KeyPressed(): code(0), checked(false), timeDown(0), timeUp(0), timeDT(0) {}
-  }lastKey[MAX_KEYS_LOGGED];     /// history of keys pressed - using this history, it is possible to make a Mortal Kombat combo check - like game (it has every needed variable & time for each key press&release)
+
+
+`ulong getChar()`              /// returns a character typed @ keyboard or null if nothing is typed. (call it until it returns 0, or for each charTyped.nrNodes)
+  ulong getManip();             /// returns a str manip key press. (call it until it returns 0, or for each manipTyped.nrNodes)
+  void clearTypedBuffer();      /// clears all character buffers, ususally called when switching to a new/ existing input box / control
+  
+// useful functions
+  void resetButtons();          /// call after losing program focus / need to reset all keys / fixes history of pressed keys too (lastkey[])
+  bool aquire();                /// call after gaining focus (alt-tab...)
+  bool unaquire();              /// call after losing focus (alt-tab...)
+  void updateLocks();           /// updates all the locks (caps, num, scroll) - autocalled by system event handler, but can be called when manually updating keyboard
+  // <<< ON SOME KEYBOARDS THIS MUST BE UPDATED TO HANDLE SPECIAL LOCK KEYS >>>
+  
 
 // character input/ character manipulation keys (enter/arrows/del/etc)
   class chTyped:public segData {/// uses the segment chainlist class(segList.cpp/h), check constructor in Keyboard()
@@ -32,16 +42,3 @@
   /// in charTyped.nrNodes / manipTyped.nrNodes is the nr of chars waiting to be processed (they get auto-del after 1-2 secs if not processed)
   segList charTyped;            /// list with chars typed. charTyped::nrNodes has nr of chars waiting to be 'read'. dimensions: [size:32, unitsize sizeof(chTyped)];
   segList manipTyped;           /// list with string manip chars (arrow keys, backspace, del, enter, etc)
-
-  /// the main functions to call to get a char / string manip char
-  ulong getChar();              /// returns a character typed @ keyboard or null if nothing is typed. (call it until it returns 0, or for each charTyped.nrNodes)
-  ulong getManip();             /// returns a str manip key press. (call it until it returns 0, or for each manipTyped.nrNodes)
-  void clearTypedBuffer();      /// clears all character buffers, ususally called when switching to a new/ existing input box / control
-  
-// useful functions
-  void resetButtons();          /// call after losing program focus / need to reset all keys / fixes history of pressed keys too (lastkey[])
-  bool aquire();                /// call after gaining focus (alt-tab...)
-  bool unaquire();              /// call after losing focus (alt-tab...)
-  void updateLocks();           /// updates all the locks (caps, num, scroll) - autocalled by system event handler, but can be called when manually updating keyboard
-  // <<< ON SOME KEYBOARDS THIS MUST BE UPDATED TO HANDLE SPECIAL LOCK KEYS >>>
-  
