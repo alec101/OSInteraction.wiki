@@ -65,7 +65,7 @@ It handles everything about monitors - number of monitors, resolutions each moni
 
 ###Member functions
 * [void populate(OSInteraction *t)](https://github.com/alec101/OSInteraction/wiki/OSIDisplay::populate())
-* [bool changeRes(OSIWindow *w, OSIMonitor *m, short dx, short dy, int8 bpp, short freq= 0)](https://github.com/alec101/OSInteraction/wiki/OSDisplay::changeRes(..)-Resolution-change-functions)
+* [bool changeRes(OSIWindow *w, OSIMonitor *m, short dx, short dy, int8 bpp, short freq= 0)](https://github.com/alec101/OSInteraction/wiki/OSIDisplay::changeRes(..)-Resolution-change-functions)
 * [void restoreRes(OSIWindow *w, OSIMonitor *m)](https://github.com/alec101/OSInteraction/wiki/OSDisplay::changeRes(..)-Resolution-change-functions)
 * [void restoreAllRes()](https://github.com/alec101/OSInteraction/wiki/OSDisplay::changeRes(..)-Resolution-change-functions)
 * [bool changePrimary(short dx, short dy, int8 bpp, short freq= 0)](https://github.com/alec101/OSInteraction/wiki/OSDisplay::changeRes(..)-Resolution-change-functions)
