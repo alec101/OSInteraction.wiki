@@ -1,23 +1,22 @@
-
   This class handles the keyboard HID. The keyboard can be 'read' using multiple methods. The default method is to listen for OS messages/events. This method works on every operating system. Other methods are available, but they work only on specific systems, and they still rely on some operating system events to update everything.
 
 ##Class Members
-_short mode_ - It holds the mode in which the class functions/ updates it's internal vals. The mode **is set using in.init(..)** function. The first argument is the mouse mode, the second the keyboard mode. In **mode 1**, the class updates using system events/messages. This the default mode, and it works on every OS. In **mode 2**, in.k.update() must be called in a loop to update the keyboard. This mode is available in Windows only, and it is still dependable on some system events/messages. **Mode 3** uses Direct Input to update. It needs in.k.update() to be called in a loop. This works only in windows, of course. 
+`short mode` - It holds the mode in which the class functions/ updates it's internal vals. The mode **is set using `in.init(..)**` function. The first argument is the mouse mode, the second the keyboard mode. In **mode 1**, the class updates using system events/messages. This the default mode, and it works on every OS. In **mode 2**, `in.k.update()` must be called in a loop to update the keyboard. This mode is available in Windows only, and it is still dependable on some system events/messages. **Mode 3** uses Direct Input to update. It needs `in.k.update()` to be called in a loop. This works only in windows, of course. 
   
-_void update()_ - This function is used **only** when the class functions in mode 2 & 3. It must be called in a main loop, to update keyboard key values & everything else.
+`void update()` - This function is used **only** when the class functions in mode 2 & 3. It must be called in a main loop, to update keyboard key values & everything else.
 
-_uchar *key_ - An array of 256 bytes, each byte represents a key state. Non zero is pressed, zero is not pressed. To know which key is which, use the in.Kv structure. `in.k.key[in.Kv.esc]` is the escape key, for example.
+`uchar *key` - An array of 256 bytes, each byte represents a key state. Non zero is pressed, zero is not pressed. To know which key is which, use the `in.Kv` structure. `in.k.key[in.Kv.esc]` is the escape key, for example.
 
-_uint64 keyTime[256]_ - Holds the time when each key started to be pressed. Use the in.Kv struct to know which key is which (ex: `in.k.keyTime[in.Kv.space]` is the space key)
+`uint64 keyTime[256]` - Holds the time when each key started to be pressed. Use the in.Kv struct to know which key is which (ex: `in.k.keyTime[in.Kv.space]` is the space key)
 
-_uchar *lastCheck_ - An array identical to _key_ array that holds the old key states (before the update)
+`uchar *lastCheck` - An array identical to _key_ array that holds the old key states (before the update)
 
-_bool capsLock, scrollLock, numLock_ - They hold the 3 toggle locks state. _There are other locks on some keyboards, that are not implemented atm_ 
+`bool capsLock, scrollLock, numLock` - They hold the 3 toggle locks state. _There are other locks on some keyboards, that are not implemented atm_ 
   
-_struct KeyPressed lastKey[]_ - This is a history of keys that were pressed. It holds every needed variable:
+`struct KeyPressed lastKey[]` - This is a history of keys that were pressed. It holds every needed variable:
 * `int code` - The key number (in.Kv struct holds each key code)
 * `bool checked` - This is a utility flag. It is set initially to false. The programmer uses it how he sees fit - set it to true when it is 'read'. This checked variable is **also updated** to false when the key is **released**.
-* `uint64 timeDown, timeUp, timeDT` - The times when the key was pressed (timeDown), when it was depressed (timeUp) and the delta time - the difference between the two. If timeUp is 0, the key is **still pressed**. `checked` variable will be updated to false when the key will be depressed.
+* `uint64 timeDown, timeUp, timeDT` - The times when the key was pressed (`timeDown`), when it was depressed (`timeUp`) and the delta time (`timeDT`)- the difference between the two. If `timeUp` is 0, the key is **still pressed**. `checked` variable will be updated to false when the key will be depressed.
     
     KeyPressed(const KeyPressed &o): code(o.code), checked(o.checked), timeDown(o.timeDown), timeUp(o.timeUp), timeDT(o.timeDT) {};
     KeyPressed(): code(0), checked(false), timeDown(0), timeUp(0), timeDT(0) {}
