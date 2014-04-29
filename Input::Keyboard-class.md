@@ -20,25 +20,17 @@
     
 
 
-`ulong getChar()`              /// returns a character typed @ keyboard or null if nothing is typed. (call it until it returns 0, or for each charTyped.nrNodes)
-  ulong getManip();             /// returns a str manip key press. (call it until it returns 0, or for each manipTyped.nrNodes)
-  void clearTypedBuffer();      /// clears all character buffers, ususally called when switching to a new/ existing input box / control
-  
-// useful functions
-  void resetButtons();          /// call after losing program focus / need to reset all keys / fixes history of pressed keys too (lastkey[])
-  bool aquire();                /// call after gaining focus (alt-tab...)
-  bool unaquire();              /// call after losing focus (alt-tab...)
-  void updateLocks();           /// updates all the locks (caps, num, scroll) - autocalled by system event handler, but can be called when manually updating keyboard
-  // <<< ON SOME KEYBOARDS THIS MUST BE UPDATED TO HANDLE SPECIAL LOCK KEYS >>>
-  
+`ulong getChar()` - It returns a unicode character that was typed. Call this function multiple times, until it returns `0`, as there may be more than 1 character in the buffer. It will auto-delete characters that stay longer in buffer than 1 second. Use `in.k.clearTypedBuffer()` to clear the buffer: when switching focus to a input box, for example, so, only new characters that are typed are returned. The number of characters that are in the buffer is being held in `in.k.charTyped.nrNodes'. `charTyped` is a chain-list that is used internally,  which holds all typed characters, so try only to read from it if needed.
 
-// character input/ character manipulation keys (enter/arrows/del/etc)
-  class chTyped:public segData {/// uses the segment chainlist class(segList.cpp/h), check constructor in Keyboard()
-  public:
-    ulong c;                    /// character typed (unicode); call getChar() to get the first character typed (it removes it from the list too)
-    uint64 time;                /// time when the character was typed
-  };
+`ulong getManip()` - Same kind of function as `getChar()` but it returns only 'string manipulation' special characters: copy/cut/paste/arrow keys/selection change, etc. The full list is in `OSchar.h`. Using these special characters or key combos, the current cursor position can be changed in a input box, or text can be selected and selection can be changed, usually everything that a text input box or editor window would need. Call this function multiple times until it returns 0, as there might be multiple manip-chars in buffer. Call `clearTypedBuffer()` to make clear the buffer - useful when changing to a new text input box or something similar. `manipTyped.nrNodes` holds the number of manip-chars that are in the buffer, that are waiting to be returned using `getManip()`. `manipTyped` is a chain-list that is used internally. Try not to modify it.
 
-  /// in charTyped.nrNodes / manipTyped.nrNodes is the nr of chars waiting to be processed (they get auto-del after 1-2 secs if not processed)
-  segList charTyped;            /// list with chars typed. charTyped::nrNodes has nr of chars waiting to be 'read'. dimensions: [size:32, unitsize sizeof(chTyped)];
-  segList manipTyped;           /// list with string manip chars (arrow keys, backspace, del, enter, etc)
+`void clearTypedBuffer()` - Clears all character buffers, both `charTyped` and `manipTyped` (check `getChar()` and `getManip()` for more info)
+  
+`void resetButtons()` - resets every buffer the Keyboard class has, every key log data, typed characters, everything. It is used when application loses focus, so when it regains focus the Keyboard class functions correctly.
+
+`bool aquire()` - It is used to gain exclusive control of the keyboard, in some modes (eg DirectInput). Usually it is called automatically when application gains focus.
+
+`bool unaquire()` - Used to 'ungrab' the keyboard exclusive control. Mainly used with DirectInput. It is called when the application loses focus.
+
+`void updateLocks()` - Updates all the keyboard locks (capslock, numock, scrolllock). Auto-called by system event handler, but can be called when manually updating the keyboard.
+
