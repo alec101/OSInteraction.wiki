@@ -54,7 +54,7 @@ Monitor data is handled by [Display class](https://github.com/alec101/OSInteract
 
 Window data is handled by [Window class](https://github.com/alec101/OSInteraction/wiki/OSinteraction::win%5B%5D) (`osi.win[]`)  
 
-Character input is handled by Input::Keyboard class too (`in.k`) **LINK REQUIRED** 
+Character input is handled by [Input::Keyboard class](https://github.com/alec101/OSInteraction/wiki/Input::Keyboard-class) too (`in.k`)
 
 Keyboard key codes are in Input::Kv struct (`in.Kv`) **LINK REQUIRED** 
 
