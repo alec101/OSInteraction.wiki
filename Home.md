@@ -79,7 +79,7 @@ This class holds together every human-interface-device (HID): mouse, keyboard, j
 
 ###Members
 * [Mouse m (sub)class](https://github.com/alec101/OSInteraction/wiki/Mouse-class)
-* Keyboard k (sub)class
+* [Keyboard k (sub)class](https://github.com/alec101/OSInteraction/wiki/Input::Keyboard-class)
 * Joystick j[] (sub)class array
 * GamePad gp[] (sub)class array
 * GameWheel gw[] (sub)class array
