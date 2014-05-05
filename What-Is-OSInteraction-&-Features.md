@@ -29,4 +29,4 @@ Usage highlights:
 
 
 
-Licence: http://unlicense.org/ - so if you have the urge to wipe the floor with this code, you can legally do it!
+Licence: http://unlicense.org/ - so you can do whatever you want to do with this code - copy, change, wipe the floor, etc without any kind of pressure. Hope it helps!
