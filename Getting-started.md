@@ -1,6 +1,6 @@
-  OSInteraction was created with simplicity / speed / small code as the main 'driving' forces. The next code example will demonstrate this:
+  OSInteraction was designed to be FAST, SIMPLE and have EASILY READABLE code (If my bad english is readable, ofc! I'm sorry for this part, but it is not my main language). The next code example will demonstrate this:
 
-    #include "../OSInteraction/source/pch.h"
+    #include "OSinteraction.h"
 
     int main() {
     
