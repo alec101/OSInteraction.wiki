@@ -1,27 +1,24 @@
 What is OSInteraction?
 ----------------------
-  It is some kind of wrapper? Basically it is what it is called: "Operating System Interaction". When you write a program using OSI, it is automatically ported to all OS-es. It has similarities with SDL, but many nice features that SDL does not have.
+  Basically it is what it is called: "Operating System Interaction". When you write a program using OSI, it is automatically ported to all OS-es. It has similarities with SDL, but many nice features that SDL does not have.
 
 This project is optimized for OpenGL games and applications.
 
-SPEED / SIMPLICITY / SMALL SIZE were/are the main driving forces used in creating this project.
+OSi was built to be FAST, have a SIMPLE and easily READABLE CODE.
 
 Everything is highly commented, so learning / understanding / copying from it, is very easy.
 
 
 SOME features:
 --------------
-* Use the same code for all 3 big OS-es, WIN/MAC/LINUX (looking forward to PS4/XBOX)
-* Create an OpenGL window, with the same function call, on all operating systems. This window can be full screen, full screen window or span on MULTIPLE MONITORS (or a simple window, ofc)
-* Create as many windows as you wish on ANY NUMBER OF MONITORS. If the user has multiple graphics cards, creating a window on each monitor, makes possible to use all cards to draw with OpenGL (spanning a window on multiple monitors only uses 1 graphics card, i found, in my research). Imagine a strategy game: on one monitor you have the map, on the other, building queues, factories, maybe a radar etc... don't know why so very few games use this kind of feature.
-* Joystick/ Gamepad (every kind) / GameWheel support, for all OS-es, with almost all driver types (XInput, DirectInput, linux joystick.h method, etc)
-* Keyboard class: should work ( :) ) on all keyboards in the world; key press history with time @ press& release (this was designed so it is possible to make a Mortal Kombat style game); a buffer for typed characters & many more things (usually everything you need from a keyboard)
-* Mouse: multiple ways to update internal variables - OS events (default) usually the best way, it has the most features - or just call an update() function (some features just need to be taken from OS events tho); ofc, has many useful variables (time @ last button release&press, etc)
-* OSDisplay: it reads every monitor data: you have the number of monitors, every resolution size that each monitor supports, each frequency, etc. Data is very easy to access, ofc
+* When you write a program using OSi, the same code will run under Windows, Linux and Mac OSX, without changing any line of code. 
+* One of the main features of OSi is to create any number of OpenGL windows, on any number of monitors. If the system has multiple graphics cards, all of them can be used in rendering. Each of these windows can be a full screen window, normal window or a window that spans on **all system monitors** (this last type of window uses only 1 graphics card to render with OpenGL - to use all graphics cards, 1 full screen window per monitor must be created). Today's games and applications do not use more than 1 graphics card usually and for sure will not work on all 3 big operating systems. Imagine a strategy game: on one monitor you have the map, on the other, building queues, factories, maybe a radar etc... don't know why so very few games use this kind of feature.
+* Mouse/Keyboard/Joystick/ Gamepad (every kind) / GameWheel (all main HID's) support, for all OS-es, with almost all driver types (XInput, DirectInput, linux joystick.h method, etc)
+* The Keyboard class was designed to be able to build Mortal-Kombat style games, if you wish - it has a history of the keys that were pressed and their time when they were pressed and depressed. It has support for text input and editing in unicode and many more things, about everything you need from a keyboard.
+* OSdisplay class scans every monitor connected to the system, and stores it's capabilities - resolutions frequencies, etc. This data is easy to access, and is sorted and stored in the same manner under Windows/Linux/Mac.
 * High performance timers for all OS-es (same function names, same variable outputs).
-* OpenGL functions that have different usage mode/names under each OS, are nicely combined under 1 function. (ex: call glMakeCurrent(....), wich knows to call wglMakeCurrent under WIN, glxMakeCurrent under LINUX, blaBlaBla under MAC)
-* Tons of other nice stuff. If this project will become popular the wiki might be expanded with more exact documentation.
-
+* OpenGL functions that have different usage mode/names under each OS, are nicely combined under 1 function. (ex: call glMakeCurrent(....), which knows to call wglMakeCurrent under WIN, glxMakeCurrent under LINUX, blaBlaBla under MAC)
+* Tons of other nice stuff.
 
 Usage highlights:
 ----------------
