@@ -38,7 +38,7 @@ Both XInput and Direct Input can be used at the same time. Yes, it is possible, 
 * `long u, v` - Reserved, they might be active on some joysticks. Ranges from -32767 to +32767
 * `long pov` - Point of view hat. It is an angle, in degrees. 0 is pointing up, 90 pointing right, etc. The values can be very accurate (from degree to degree). Ranges from 0 to 35900 (degrees multiplied by 100, for reserved accuracy).
 * `uchar *b` - Buttons state. 0 means button is up, or depressed, any other positive value means the button is pressed. There are `MAX_JOYSTICK_BUTONS` number of buttons.
-* `long bPressure[]` - If the button is pressed, it holds the button pressure, values from 0 to 65534. I honestly didn't know this existed...  heck if k knew this existed... guess no game (that i played) uses it; now it's implemented!
+* `long bPressure[]` - If the button is pressed, it holds the button pressure, values from 0 to 65534. I honestly didn't know this existed...
 * `uint64 bTime[]` - Holds the time when the button started to be pressed
 * `uchar *lastCheck` - Holds the previous button states, same as `b[]`. Mainly used internally, to know if a button just changed state, but could be useful for a program too.
 * `ButPressed lastBut[]` - This is a history of last 16 or so buttons that were pressed (`MAX_KEYS_LOGGED`). It can be used to know if the user double tapped a button as it holds the time every button was pressed and released and how long it was held pressed, for example. Many other useful things can be done with this history (combos etc)
