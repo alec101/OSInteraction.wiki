@@ -18,13 +18,13 @@ Joystick Members
 
 * `short mode` - The mode this particular joystick is updated, or not, if the mode is 0.
 
-** Mode 0** - The joystick is not in used. Can check against this value to knot if the joystick can be activated. All 20 joysticks in Input class can be in this mode.
+**Mode 0** - The joystick is not in used. Can check against this value to knot if the joystick can be activated. All 20 joysticks in Input class can be in this mode.
 
-** Mode 1** - First 8 Joysticks in Input class (`in.j[0]` - `in.j[7]`). System handled joystick. Under Linux, using `/dev/jsXX`, under Mac using specific a API (there are 2 ways to update a HID under mac, but the other one is _very_ old and very hard to implement), under Windows, winmm uses Direct Input, so mode 1 is disabled atm, as just using joystics that run in mode 2 is plain better.
+**Mode 1** - First 8 Joysticks in Input class (`in.j[0]` - `in.j[7]`). System handled joystick. Under Linux, using `/dev/jsXX`, under Mac using specific a API (there are 2 ways to update a HID under mac, but the other one is _very_ old and very hard to implement), under Windows, winmm uses Direct Input, so mode 1 is disabled atm, as just using joystics that run in mode 2 is plain better.
 
-** Mode 2** - Joysticks 9- 16 (`in.j[8]` - `in.j[15]`). Windows only Direct Input- the other systems don't have a second type of 'driver' to handle joysticks. 
+**Mode 2** - Joysticks 9- 16 (`in.j[8]` - `in.j[15]`). Windows only Direct Input- the other systems don't have a second type of 'driver' to handle joysticks. 
 
-** Mode 3** - Joysticks 17-20 (`in.j[16]` - `in.j[19]`). Windows only XInput. Usually only XBox pads are found using XInput, but who knows what might happen in the future... The option to use the found HID as a Gamewheel or Joystick is avaible.
+**Mode 3** - Joysticks 17-20 (`in.j[16]` - `in.j[19]`). Windows only XInput. Usually only XBox pads are found using XInput, but who knows what might happen in the future... The option to use the found HID as a Gamewheel or Joystick is avaible.
 
 Both XInput and Direct Input can be used at the same time. Yes, it is possible, do not listen what the lazy companies tell you :)
 
@@ -32,66 +32,23 @@ Both XInput and Direct Input can be used at the same time. Yes, it is possible, 
 * `short maxButtons` - The number of buttons the joystick has.
 * `bool active` - If true, the joystick is being active and updated. Use `in.j[_n_].activate()` to switch it on.
 * `long x, y` - Main joystick stick x axis and y axis. Ranges from -32767 to +32767.
-  long x2, y2;                    /// second stick x and y axis (these are reserved as i don't think these are used atm)
-  long throttle;                  /// 3rd axis usually throttle
-  long rudder;                    /// 4th axis usually rudder
-  long u, v;                      /// fifth/ sixth axis (reserved, i guess, they might be used by some sticks tho)
-  long pov;                       /// POV angle (multiplied by 100, so 35,900(max)= 359 degrees)
+* `long x2, y2` - A secondary axis, usually not used, but it is reserved for future. (range -32767 to +32767)
+* `long throttle` - The joystick throttle or 3rd axis. Ranges from 0 to 65534
+* `long rudder` - The joystick rudder or 4th axis. Ranges from 0 to 65534
+* `long u, v` - Reserved, they might be active on some joysticks. Ranges from -32767 to +32767
+* `long pov` - Point of view hat. It is an angle, in degrees. 0 is pointing up, 90 pointing right, etc. The values can be very accurate (from degree to degree). Ranges from 0 to 35900 (degrees multiplied by 100, for reserved accuracy).
+* `uchar *b` - Buttons state. 0 means button is up, or depressed, any other positive value means the button is pressed. There are `MAX_JOYSTICK_BUTONS` number of buttons.
+* `long bPressure[]` - If the button is pressed, it holds the button pressure, values from 0 to 65534. I honestly didn't know this existed...  heck if k knew this existed... guess no game (that i played) uses it; now it's implemented!
+* `uint64 bTime[]` - Holds the time when the button started to be pressed
+* `uchar *lastCheck` - Holds the previous button states, same as `b[]`. Mainly used internally, to know if a button just changed state, but could be useful for a program too.
+* `ButPressed lastBut[]` - This is a history of last 16 or so buttons that were pressed (`MAX_KEYS_LOGGED`). It can be used to know if the user double tapped a button as it holds the time every button was pressed and released and how long it was held pressed, for example. Many other useful things can be done with this history (combos etc)
+
+
+* `void activate()` - Activates the joystick, **if it's mode is not 0**, signaling to update internal values & grabs exclusive control of the Joystick if the driver has the possibility.
+* `void deactivate()` - Deactivates & ungrabs exclusive control of the joystick
   
-// BUTTONS state / history / everything
-  
-  uchar *b;                             /// buttons state
-  long bPressure[MAX_JOYSTICK_BUTTONS]; /// heck if k knew this existed... guess no game (that i played) uses it; now it's implemented!
-  uint64 bTime[MAX_JOYSTICK_BUTTONS];   /// time @ key started to be pressed
-  uchar *lastCheck;                     /// holds what the last time the keys were checked button press info - points to 1 of the buffers
-  ButPressed lastBut[MAX_KEYS_LOGGED];  /// history of pressed buttons
+* `void resetButtons()` - Clears all button buffers & resets logged buttons. Used in case of alt-tab or something similar, automatically. Can be useful to call in a specific scenarios.
+* `void aquire()` - Grabs exclusive control of the device (if possible). Used internally, mainly by `activate()`. 
+* `void unaquire()` - Ungrab exclusive control of the device. Used internally.
+* `void update()` - Main update function. This is called by `in.update()` if the joystick is active, to update it's internal values. This updates the linked Gamepad and Gamewheel classes. Ex: `in.j[1].update()` updates both `in.gp[1]` and `in.gw[1]`. Calling `in.update()` is recommended.
 
-// FUNCTIONS
-
-  void activate() { active= true; aquire(); }       /// !! activates stick, signaling to update internal values & grabs exclusive control of stick
-  void deactivate() { active= false; unaquire(); }  /// deactivates & ungrabs exclusive control of stick
-  
-  void resetButtons();            /// clears all button buffers & resets logged buttons (used in case of alt-tab or something similar)
-  void aquire();                  /// exclusive control of the device (if possible)
-  void unaquire();                /// lose exclusive control of the device
-  void update();                  /// MAIN UPDATE FUNC (for every type of stick/pad/wheel) (calling Input::update() calls this too, if stick is active)
-
-  Joystick();
-  ~Joystick();
-  void delData();
-
-// private data from here on  
-private:
-  GamePad *_gp;                   /// linked gamepad - each stick has a coresponding gamepad that uses the same 'driver'
-  GameWheel *_gw;                 /// linked gamewheel - each stick has a coresponding gamewheel that uses the same 'driver'
-  uchar buffer1[MAX_JOYSTICK_BUTTONS], buffer2[MAX_JOYSTICK_BUTTONS];   /// used for the key / lastCheck. buffers are swapped with pointers, so no copying is involved
-  inline void swapBuffers();      /// [internal] swaps button buffers
-  void log(const ButPressed &);   /// [internal] just puts the last button in the last button-history (it logs imediatly when a button is down)
-  
-  /// OS specific stuff
-  #ifdef OS_WIN
-  short id;                        // windows id (THIS MIGHT BE UNIVERSAL)
-  #endif /// OS_WIN
-
-  #ifdef USING_DIRECTINPUT         // primary
-  friend BOOL CALLBACK diDevCallback(LPCDIDEVICEINSTANCE, LPVOID);
-  LPDIRECTINPUTDEVICE8 diDevice;
-  //LPCDIDEVICEINSTANCE diID;       /// ID of the device; if a new one is plugged, it will differ from current IDs
-  GUID diID;                        /// ID of the device; if a new one is plugged, it will differ from current IDs
-  DIJOYSTATE2 diStats;
-  #endif /// USING_DIRECTINPUT
-
-  #ifdef USING_XINPUT              // secondary, probly main joysticks are using direct input
-  #endif /// USING_XINPUT
-
-  #ifdef OS_LINUX
-  int jsFile;                     /// opened /dev/input/jsNNN  file
-  short jsID;                     /// /dev/input/jsNNN    NNN= id
-  int eventFile;                  /// opened /dev/input/eventNNN eventFile
-  short eventID;                  /// /dev/input/eventNNN NNN= eventID
-  #endif
-  
-  #ifdef OS_MAC
-  friend void HIDchange(void *, IOReturn, void *, IOHIDValueRef);
-  #endif
-};
