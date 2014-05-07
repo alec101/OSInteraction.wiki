@@ -13,27 +13,25 @@ The joystick class handles the gamepad and gamewheel classes too, it is up to th
 
 There are many types of joysticks / gamepads / gamewheels / other devices on the market, this way it should allow for a very wide variety to actually work. Today's games require strict 'x-box 360' pads or something similar, and they will just not even try to search for anything else, or customize the found pad (maybe it's a different model ... maybe has additional buttons...)
 
+Joystick Members
+---------------
 
+* `short mode` - The mode this particular joystick is updated, or not, if the mode is 0.
 
+** Mode 0** - The joystick is not in used. Can check against this value to knot if the joystick can be activated. All 20 joysticks in Input class can be in this mode.
 
-class Joystick {
-  friend class Input;
-  friend class OSInteraction;
-public:
-  
-// CONFIGURATION
-  
-  short mode;                      // [MODE0]: disabled, can check against this
-                                   // [MODE1]: OS native
-                                   // [MODE2]: win(directinput) / linux(n/a) / mac(n/a)
-                                   // [MODE3]: win(xinput)      / linux(n/a) / mac(n/a)
-  string name;                    /// joystick name (product name)
-  short maxButtons;               /// nr of buttons the gameWheel has
-  bool active;                    /// this variable must be set from the program; if it's not true, there won't be reads from the stick
+** Mode 1** - First 8 Joysticks in Input class (`in.j[0]` - `in.j[7]`). System handled joystick. Under Linux, using `/dev/jsXX`, under Mac using specific a API (there are 2 ways to update a HID under mac, but the other one is _very_ old and very hard to implement), under Windows, winmm uses Direct Input, so mode 1 is disabled atm, as just using joystics that run in mode 2 is plain better.
 
-// AXIS
-  
-  long x, y;                      /// main stick x and y axis
+** Mode 2** - Joysticks 9- 16 (`in.j[8]` - `in.j[15]`). Windows only Direct Input- the other systems don't have a second type of 'driver' to handle joysticks. 
+
+** Mode 3** - Joysticks 17-20 (`in.j[16]` - `in.j[19]`). Windows only XInput. Usually only XBox pads are found using XInput, but who knows what might happen in the future... The option to use the found HID as a Gamewheel or Joystick is avaible.
+
+Both XInput and Direct Input can be used at the same time. Yes, it is possible, do not listen what the lazy companies tell you :)
+
+* `string name` - Joystick name (product name). Just that.
+* `short maxButtons` - The number of buttons the joystick has.
+* `bool active` - If true, the joystick is being active and updated. Use `in.j[_n_].activate()` to switch it on.
+* `long x, y` - Main joystick stick x axis and y axis. Ranges from -32767 to +32767.
   long x2, y2;                    /// second stick x and y axis (these are reserved as i don't think these are used atm)
   long throttle;                  /// 3rd axis usually throttle
   long rudder;                    /// 4th axis usually rudder
