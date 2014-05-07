@@ -1,6 +1,21 @@
 Overview
 -------
 
+The Joystick class scans for every joystick it can find on the system and updates it's internal data when a movement on the joystick is made or a button is pressed.
+
+There are 20 total joystick classes in Input class. The first 8 are reserved for system managed joysticks, the next 8 are used for Direct Input compatible joysticks, and the final 4 are used for XInput compatible joysticks. Under Linux and Mac, only the first 8 are used atm, as these systems have no other type drivers, like Windows. 
+
+Input class will report the number of joysticks that were found under each driver, and the program is responsible to 'activate' any of the joysticks (more than 1 can be active). Activating a joystick tells Input class to update it's internal data, so the program can read from `in.j[_n_]` joystick changes.
+
+After a joystick is activated, a call to `in.update()` will update every joystick that is activated (plus the keyboard and mouse, in case they are not in usage mode 1)
+
+The joystick class handles the gamepad and gamewheel classes too, it is up to the program to decide how to use the found HID (human interface device). This way allows for user customization of the device - OSi reports a HID found, it's name, what driver found it, and the user can (if the program was made to allow it) to use the found HID as a joystick or as a gamepad or as a gamewheel.
+
+There are many types of joysticks / gamepads / gamewheels / other devices on the market, this way it should allow for a very wide variety to actually work. Today's games require strict 'x-box 360' pads or something similar, and they will just not even try to search for anything else, or customize the found pad (maybe it's a different model ... maybe has additional buttons...)
+
+
+
+
 class Joystick {
   friend class Input;
   friend class OSInteraction;
