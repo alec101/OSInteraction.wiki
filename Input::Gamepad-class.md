@@ -25,11 +25,12 @@ Gamepad Members
 * `uchar *lastCheck` - Holds the previous button states, same as  b[] . Mainly used internally, to know if a button just changed state, but could be useful for a program too.
 * `ButPressed lastBut[]` -  - This is a history of last 16 or so buttons that were pressed ( MAX_KEYS_LOGGED ). It can be used to know if the user double tapped a button as it holds the time every button was pressed and released and how long it was held pressed, for example. Many other useful things can be done with this history (combos etc).
 
-* `void activate()` 
-* `void deactivate()` 
-* `void resetButtons()` 
-* `void update()` 
-* `void aquire()` 
-* `void unaquire()` 
+* `void activate()` - Activates the gamepad, if it's mode is not 0, signaling to update internal values & grabs exclusive control of the gamepad if the driver has the possibility.
+* `void deactivate()` - Deactivates & ungrabs exclusive control of the gamepad
+* `void resetButtons()` - Clears all button buffers & resets logged buttons. Used in case of alt-tab or something similar, automatically. Can be useful to call in a specific scenarios.
 
-  GamePad
+-
+* `void update()` - Internal - see Joystick class 
+* `void aquire()` - Internal - see Joystick class
+* `void unaquire()` - Internal - see Joystick class
+
