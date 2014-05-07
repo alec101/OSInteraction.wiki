@@ -1,5 +1,5 @@
 Overview
-========
+-------
 
 class Joystick {
   friend class Input;
