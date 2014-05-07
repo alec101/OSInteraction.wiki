@@ -1,7 +1,35 @@
 Overview
 -------
+ This class handles everything about gamepads.
 
+There are 20 total gamepad classes in Input class. The first 8 are reserved for system managed gamepads, the next 8 are used for Direct Input compatible gamepads, and the final 4 are used for XInput compatible gamepads. Under Linux and Mac, only the first 8 are used atm, as these systems have no other type drivers, like Windows.
 
+[Joystick class](https://github.com/alec101/OSInteraction/wiki/Input::Joystick-class) updates internal data for gamepads and gamewheels.
 
 Gamepad Members
 --------------
+
+* `short mode` - The mode this particular gamepad is updated, or not, if the mode is 0. See [Joystick class](https://github.com/alec101/OSInteraction/wiki/Input::Joystick-class#joystick-members) for further info.
+
+* `string name` - Gamepad name (product name).
+* `short type` - The type of the gamepad. This value can be changed any time, modifying how the gamepad is updated. **Type 0** - ps3 compatible, **Type 1** Xbox compatible. This is a pretty important variable that should be able to be modified by the user. OSi tries to determine if the Gamepad is Xbox or PS3 compatible, but there are lots of various types of gamepads on the market.
+* `short maxButtons` Number of buttons the Gamepad has.
+* `long lx, ly` - Left stick axis x and y. Ranges -32767 to +32767.
+* `long rx, ry` - Right stick axis x and y. Ranges -32767 to +32767.
+* `long lt, rt` - Left and right triggers. Ranges 0 to +65534.
+* `long u, v` - Extra axis, OSi tries to update. Ranges -32767 to +32767.
+* `long pov` - Point of view hat in degrees. 0 is up, 180 down. Ranges 0 to 35900 (degrees x 100), -1 is the null position.
+* `uchar *b` - Buttons state. 0 means button is up, or depressed, any other positive value means the button is pressed. There are  MAX_JOYSTICK_BUTONS  number of buttons.
+* `long bPressure[]` - If the button is pressed, it holds the button pressure, values from 0 to 65534. I honestly didn't know this existed...
+* `uint64 bTime[]` - Holds the time when the button started to be pressed.
+* `uchar *lastCheck` - Holds the previous button states, same as  b[] . Mainly used internally, to know if a button just changed state, but could be useful for a program too.
+* `ButPressed lastBut[]` -  - This is a history of last 16 or so buttons that were pressed ( MAX_KEYS_LOGGED ). It can be used to know if the user double tapped a button as it holds the time every button was pressed and released and how long it was held pressed, for example. Many other useful things can be done with this history (combos etc).
+
+* `void activate()` 
+* `void deactivate()` 
+* `void resetButtons()` 
+* `void update()` 
+* `void aquire()` 
+* `void unaquire()` 
+
+  GamePad
