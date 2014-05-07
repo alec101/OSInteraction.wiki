@@ -78,11 +78,11 @@ It handles everything about monitors - number of monitors, resolutions each moni
 This class holds together every human-interface-device (HID): mouse, keyboard, joysticks, gamepads, gamewheels, holds the numbers of joysticks/gamepads/gamewheels connected to the system and functions to scan for hot-plugged HIDs, read HID changes (button presses, movement, etc)
 
 ###Members
-* [Mouse m (sub)class](https://github.com/alec101/OSInteraction/wiki/Mouse-class)
+* [Mouse m (sub)class](https://github.com/alec101/OSInteraction/wiki/Input::Mouse-class)
 * [Keyboard k (sub)class](https://github.com/alec101/OSInteraction/wiki/Input::Keyboard-class)
-* Joystick j[] (sub)class array
-* GamePad gp[] (sub)class array
-* GameWheel gw[] (sub)class array
+* Joystick j (sub)class array
+* GamePad gp (sub)class array
+* GameWheel gw (sub)class array
 * struct _Kv Kv
 * string mode1Name
 * string mode2Name
