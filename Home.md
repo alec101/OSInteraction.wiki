@@ -90,10 +90,10 @@ This class holds together every human-interface-device (HID): mouse, keyboard, j
 * [struct InputNumbers {..} nr](https://github.com/alec101/OSInteraction/wiki/OSinput::member-variables#struct-inputnumbers--nr)
               
 ###Member functions
-* bool init(int mMode= 1, int kMode= 1)
-* void populate(bool scanMouseKeyboard= false)
-* void update()
-* void resetPressedButtons()
+* [bool init(int mMode= 1, int kMode= 1)](https://github.com/alec101/OSInteraction/wiki/Input::init())
+* [void populate(bool scanMouseKeyboard= false)](https://github.com/alec101/OSInteraction/wiki/Input::populate())
+* [void update()](https://github.com/alec101/OSInteraction/wiki/Input::update())
+* [void resetPressedButtons()](https://github.com/alec101/OSInteraction/wiki/Input::resetPressedButtons())
 
 
 
