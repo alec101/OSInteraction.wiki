@@ -48,7 +48,7 @@ Keyboard is handled by [Input::Keyboard class](https://github.com/alec101/OSInte
 
 Mouse is handled by [Input::Mouse class](https://github.com/alec101/OSInteraction/wiki/Mouse-class) (`in.m`)
 
-Joysticks / Gamepads / Gamewheel are handled by Input class (`in.j[], in.gp[], in.gw[]`) **LINK REQUIRED** 
+[Joysticks](https://github.com/alec101/OSInteraction/wiki/Input::Joystick-class) / [Gamepads](https://github.com/alec101/OSInteraction/wiki/Input::Gamepad-class) / Gamewheels are handled by Input class (`in.j[], in.gp[], in.gw[]`) **LINK REQUIRED** 
 
 Monitor data is handled by [Display class](https://github.com/alec101/OSInteraction/wiki/OSinteraction::OSIDisplay-osi.display-subclass) (`osi.display`) (this includes resolution changes for monitors)
 
@@ -56,7 +56,7 @@ Window data is handled by [Window class](https://github.com/alec101/OSInteractio
 
 Character input is handled by [Input::Keyboard class](https://github.com/alec101/OSInteraction/wiki/Input::Keyboard-class) too (`in.k`)
 
-Keyboard key codes are in Input::Kv struct (`in.Kv`) **LINK REQUIRED** 
+Keyboard key codes are in [Input::Kv struct](https://github.com/alec101/OSInteraction/wiki/OSinput::member-variables#struct-_kv-kv) (`in.Kv`)
 
 General useful / utility functions are handled by [OSInteraction class](https://github.com/alec101/OSInteraction/wiki/OSInteraction-class) (`osi`)
 
