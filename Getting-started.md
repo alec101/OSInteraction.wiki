@@ -42,7 +42,7 @@ The next lines are in the 'main program loop':
 
 ***
 
-  The next part is knowing where / how to read keyboard keys / mouse position / different functions work and what they do, etc
+  The next part is knowing where / how to read keyboard keys / mouse position / how different functions work and what they do, etc
  
 Keyboard is handled by [Input::Keyboard class](https://github.com/alec101/OSInteraction/wiki/Input::Keyboard-class) (`in.k`)
 
