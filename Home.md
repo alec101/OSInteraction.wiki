@@ -77,6 +77,12 @@ It handles everything about monitors - number of monitors, resolutions each moni
 ###Overview
 This class holds together every human-interface-device (HID): mouse, keyboard, joysticks, gamepads, gamewheels, holds the numbers of joysticks/gamepads/gamewheels connected to the system and has functions to scan for hot-plugged HIDs, read HID changes (button presses, movement, etc)
 
+###Member functions
+* [bool init(int mMode= 1, int kMode= 1)](https://github.com/alec101/OSInteraction/wiki/Input::init())
+* [void populate(bool scanMouseKeyboard= false)](https://github.com/alec101/OSInteraction/wiki/Input::populate())
+* [void update()](https://github.com/alec101/OSInteraction/wiki/Input::update())
+* [void resetPressedButtons()](https://github.com/alec101/OSInteraction/wiki/Input::resetPressedButtons())
+
 ###Members
 * [Mouse m (sub)class](https://github.com/alec101/OSInteraction/wiki/Input::Mouse-class)
 * [Keyboard k (sub)class](https://github.com/alec101/OSInteraction/wiki/Input::Keyboard-class)
@@ -89,11 +95,6 @@ This class holds together every human-interface-device (HID): mouse, keyboard, j
 * [string mode3Name](https://github.com/alec101/OSInteraction/wiki/OSinput::member-variables#string-mode1name-mode2name-string-mode3name)
 * [struct InputNumbers {..} nr](https://github.com/alec101/OSInteraction/wiki/OSinput::member-variables#struct-inputnumbers--nr)
               
-###Member functions
-* [bool init(int mMode= 1, int kMode= 1)](https://github.com/alec101/OSInteraction/wiki/Input::init())
-* [void populate(bool scanMouseKeyboard= false)](https://github.com/alec101/OSInteraction/wiki/Input::populate())
-* [void update()](https://github.com/alec101/OSInteraction/wiki/Input::update())
-* [void resetPressedButtons()](https://github.com/alec101/OSInteraction/wiki/Input::resetPressedButtons())
 
 
 
