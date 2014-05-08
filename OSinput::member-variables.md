@@ -23,7 +23,7 @@ This struct holds all the found HIDs (joystick/gamepads/gamewheels), when the In
 
 `nr.gwFound` - total number of gamewheels that were found.
 
-`nr.jOS` - number of mode 1 joysticks that were found (`in.j[0-7]).
+`nr.jOS` - number of mode 1 joysticks that were found (`in.j[0-7]`).
 
 `nr.gpOS` - number of mode 1 gamepads that were found (`in.gp[0-7]`).
 
