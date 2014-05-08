@@ -75,7 +75,7 @@ It handles everything about monitors - number of monitors, resolutions each moni
 ## Input
 
 ###Overview
-This class holds together every human-interface-device (HID): mouse, keyboard, joysticks, gamepads, gamewheels, holds the numbers of joysticks/gamepads/gamewheels connected to the system and functions to scan for hot-plugged HIDs, read HID changes (button presses, movement, etc)
+This class holds together every human-interface-device (HID): mouse, keyboard, joysticks, gamepads, gamewheels, holds the numbers of joysticks/gamepads/gamewheels connected to the system and has functions to scan for hot-plugged HIDs, read HID changes (button presses, movement, etc)
 
 ###Members
 * [Mouse m (sub)class](https://github.com/alec101/OSInteraction/wiki/Input::Mouse-class)
@@ -83,11 +83,11 @@ This class holds together every human-interface-device (HID): mouse, keyboard, j
 * [Joystick j (sub)class array](https://github.com/alec101/OSInteraction/wiki/Input::Joystick-class)
 * [GamePad gp (sub)class array](https://github.com/alec101/OSInteraction/wiki/Input::Gamepad-class)
 * GameWheel gw (sub)class array - WIP / partially updated, see Joystick
-* struct _Kv Kv
-* string mode1Name
-* string mode2Name
-* string mode3Name
-* struct InputNumbers {..} nr
+* [struct _Kv Kv](https://github.com/alec101/OSInteraction/wiki/OSinput::member-variables#struct-_kv-kv)
+* [string mode1Name](https://github.com/alec101/OSInteraction/wiki/OSinput::member-variables#string-mode1name-mode2name-string-mode3name)
+* [string mode2Name](https://github.com/alec101/OSInteraction/wiki/OSinput::member-variables#string-mode1name-mode2name-string-mode3name)
+* [string mode3Name](https://github.com/alec101/OSInteraction/wiki/OSinput::member-variables#string-mode1name-mode2name-string-mode3name)
+* [struct InputNumbers {..} nr](https://github.com/alec101/OSInteraction/wiki/OSinput::member-variables#struct-inputnumbers--nr)
               
 ###Member functions
 * bool init(int mMode= 1, int kMode= 1)
