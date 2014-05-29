@@ -18,7 +18,7 @@ Joystick Members
 
 * `short mode` - The mode this particular joystick is updated, or not, if the mode is 0.
 
-**Mode 0** - The joystick is not in used. Can check against this value to knot if the joystick can be activated. All 20 joysticks in Input class can be in this mode.
+**Mode 0** - The joystick is not in used. Can check against this value to know if the joystick can be activated. All 20 joysticks in Input class can be in this mode.
 
 **Mode 1** - First 8 Joysticks in Input class (`in.j[0]` - `in.j[7]`). System handled joystick. Under Linux, using `/dev/jsXX`, under Mac using specific a API (there are 2 ways to update a HID under mac, but the other one is _very_ old and very hard to implement), under Windows, winmm uses Direct Input, so mode 1 is disabled atm, as just using joystics that run in mode 2 is plain better.
 
