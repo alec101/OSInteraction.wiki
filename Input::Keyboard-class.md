@@ -62,3 +62,17 @@
 
 `void updateLocks()` - Updates all the keyboard locks (capslock, numock, scrolllock). Auto-called by system event handler, but can be called when manually updating the keyboard.
 
+## Example to show the potential of lastKey[]
+
+    if(in.key[in.Kv.e])               // if 'e' key is being pressed
+      if(lastKey[0].code== in.Kv.w)   // if previous key pressed was 'w' key
+        if(lastKey[1].code== in.Kv.q) // if previous key after that was 'q' key
+          printf("WE GOT A QWE COMBOOOO!!");
+
+## lastKey example 2:
+    if(in.key[in.Kv.d])
+      if(in.lastKey[0].code== in.Kv.s && (in.keyTime[in.Kv.d]- in.lastKey[0].timeDown< 1000))
+        if(in.lastKey[1].code== in.Kv.a && (in.lastKey[0].timeDown- in.lastKey[1].timeDown< 1000)) {
+          printf("ASD COMBOOOO!!!, but the time between the key presses is under 1 second!\n");
+          printf("so the Mortally Kombatly combo is a valid combo!!!\n");
+        }
