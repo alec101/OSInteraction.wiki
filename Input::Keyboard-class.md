@@ -28,6 +28,8 @@
       // Calling in.getChar() until it returns 0 is a way to get them all in 1 go.
     }
 
+There are 2 more examples for in.k.lastKey[] at the end of the page
+
 ##Class Members
 `short mode` - It holds the mode in which the class functions/ updates it's internal vals. The mode **is set using `in.init(..)` function**. The first argument is the mouse mode, the second the keyboard mode. In **mode 1**, the class updates using system events/messages. This the default mode, and it works on every OS. In **mode 2**, `in.k.update()` must be called in a loop to update the keyboard. This mode is available in Windows only, and it is still dependable on some system events/messages. **Mode 3** uses Direct Input to update. It needs `in.k.update()` to be called in a loop. This works only in windows, of course. 
   
