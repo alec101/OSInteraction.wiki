@@ -2,8 +2,10 @@
 
 ##Usage examples
  * Simple check to see if a key is being pressed:
+
     if(in.k.key[in.Kv.space])
       printf("space is being pressed \n");
+
  * Next example checks if space key is being held for more than 1 second. osi.present holds the current system time in nanoseconds, in.k.keyTime is in milliseconds, therefore present must be multiplied by 1000000. The difference between the two will tell the amount of time the key is being pressed:
     if((osi.present* 1000000- in.k.keyTime[in.Kv.space])> 1000)
       printf("space is being held down for more than 1 second");
