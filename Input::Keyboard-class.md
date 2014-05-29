@@ -23,7 +23,9 @@
       u= in.getChar();
       if(u)
         printf("%lc", (wchar_t)c);   // prints the unicode character
-      // as a note: in.k.charTyped.nrNodes holds the number of characters that were pressed (there can be many waiting in the buffer. Calling in.getChar() until it returns 0 is a way to get them all in 1 go.
+      // as a note: in.k.charTyped.nrNodes holds the number of characters
+      // that were pressed (there can be many waiting in the buffer.
+      // Calling in.getChar() until it returns 0 is a way to get them all in 1 go.
     }
 
 ##Class Members
