@@ -25,7 +25,7 @@ Usage highlights:
 * osi.display.populate() -> it reads & holds every monitor data the computer has: 'populates' resolutions/frequencies, multi-monitor positions, everything. just 1 line!
 * osi.createWindow(....) -> create an OpenGL window, in every possible way: windowed / fullscreen / fullscreen window/ or a window that spans on all monitors. You can create any number of windows, (1 per monitor, or multiple small windows if you want). You can use all graphics cards if you create a fullscreen window per monitor.
 * osi.checkMsg() -> checks OS events, key inputs, gamepad movements, alt-tabs, everything, again, in just 1 line!
-* Input class (global class 'in') -> holds keyboard, mouse, joysticks, gamepads, gamewheels data/ data changes. It handles keyboard character input in unicode (should work on any keyboard on earth). Everything is updated using osi.checkMsg(), you just read what you need from it. It can be configured to update every HID manually (in a loop or something). EX: in.m.x holds mouse x coordonate ( 'in' is the Input class, 'm' is the mouse subclass, 'x' is a simple integer that holds the x coordonate value - i like things simple :) )
+* Input class (global class 'in') -> holds keyboard, mouse, joysticks, gamepads, gamewheels data/ data changes. It handles keyboard character input in unicode (should work on any keyboard on earth). Everything is updated using osi.checkMsg(), you just read what you need from it. It can be configured to update every HID manually (in a loop or something). EX: `in.m.x` holds mouse x coordonate ( 'in' is the Input class, 'm' is the mouse subclass, 'x' is a simple integer that holds the x coordonate value - i like things simple :) )
 
 
 
