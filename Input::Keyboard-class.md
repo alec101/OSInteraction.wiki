@@ -1,5 +1,13 @@
   This class handles the keyboard HID. The keyboard can be 'read' using multiple methods. The default method is to listen for OS messages/events. This method works on every operating system. Other methods are available, but they work only on specific systems, and they still rely on some operating system events to update everything.
 
+##Usage examples
+ * Simple check to see if a key is being pressed:
+    if(in.k.key[in.Kv.space])
+      printf("space is being pressed \n");
+ * Next example checks if space key is being held for more than 1 second. osi.present holds the current system time in nanoseconds, in.k.keyTime is in milliseconds, therefore present must be multiplied by 1000000. The difference between the two will tell the amount of time the key is being pressed:
+    if((osi.present* 1000000- in.k.keyTime[in.Kv.space])> 1000)
+      printf("space is being held down for more than 1 second");
+
 ##Class Members
 `short mode` - It holds the mode in which the class functions/ updates it's internal vals. The mode **is set using `in.init(..)` function**. The first argument is the mouse mode, the second the keyboard mode. In **mode 1**, the class updates using system events/messages. This the default mode, and it works on every OS. In **mode 2**, `in.k.update()` must be called in a loop to update the keyboard. This mode is available in Windows only, and it is still dependable on some system events/messages. **Mode 3** uses Direct Input to update. It needs `in.k.update()` to be called in a loop. This works only in windows, of course. 
   
