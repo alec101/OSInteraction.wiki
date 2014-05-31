@@ -1,5 +1,25 @@
  This array holds data on each monitor on the system.
 
+### Usage examples
+
+This first example will print monitor 0's current and all resolutions and frequencies that it supports
+
+    osi.display.populate(&osi);
+    printf("Monitor 0 current resolution: %dx%d\n", osi.display.monitor[0].dx, osi.display.monitor[0].dy);
+    printf("Monitor 0 possible resolutions:\n");
+    for(short a= 0; a< osi.display.monitor[0].nrRes; a++) {
+      printf(" %dx%d", osi.display.monitor[0].res[a].dx, osi.display.monitor[0].res[a].dy);
+      for(short b= 0; b< osi.display.monitor[0].res[a].nrFreq; b++)
+        printf(" %dHz", osi.display.monitor[0].res[a].freq[b]);
+      printf("\n");
+    }
+
+The next example will make a resolution change, wait for a keypress, and change back to the original resolution
+
+    osi.display.populate(&osi); //note: you don't have to call this function every time
+    
+    osi.diplay.changeRes(
+
 ###struct OSIMonitor members
 * _string name_ - The name or the description of the monitor (whatever can be found on each operating system).
 * _int x0, y0_ - Monitor position on the virtual desktop.
