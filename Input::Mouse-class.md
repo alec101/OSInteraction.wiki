@@ -22,7 +22,7 @@
 
 * _int wheel_ Wheel delta rotation in generic units. Get the number of units rotated then set <wheel> to 0; or use getWheelDu();
 * _inline int getWheelDu()_ Returns wheel delta units, then resets it to 0
-* _struct Button b[MAX_MOUSE_BUTTONS]_ - This structure handles all mouse buttons. **b[_n].down** If the button is currently pressed. **b[_n_].timeStart** - If the button is down, this holds the time in milliseconds it started to be pressed. **b[_n_].lastDT** - How long this button was down last time it was pressed, in milliseconds. **b[_n_].lastTimeStart** - When this button was down last time it was pressed. **b[_n_].lastTimeEnded** - When this button was released last time it was pressed. 
+* _struct Button b[MAX_MOUSE_BUTTONS]_ - This structure handles all mouse buttons. **b[_n_].down** If the button is currently pressed. **b[_n_].timeStart** - If the button is down, this holds the time in milliseconds it started to be pressed. **b[_n_].lastDT** - How long this button was down last time it was pressed, in milliseconds. **b[_n_].lastTimeStart** - When this button was down last time it was pressed. **b[_n_].lastTimeEnded** - When this button was released last time it was pressed. 
 
 * _bool init(short mode)_ This is the mouse init function. It is called by Input::init(..) main function. Can be called to manually initialize the mouse, without initializing any other HID.
 
