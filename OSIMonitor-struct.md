@@ -17,8 +17,17 @@ This first example will print monitor 0's current and all resolutions and freque
 The next example will make a resolution change, wait for a keypress, and change back to the original resolution
 
     osi.display.populate(&osi); //note: you don't have to call this function every time
+
+    // this will change monitor resolution to 1920x1080, 60Hz, 32Bpp of monitor 0
+    // monitor frequency can be ignored and by default OSi will try 60Hz
+    // or the first frequency the monitor supports
+    osi.diplay.changeRes(&osi.win[0], &osi.display.monitor[0], 1920, 1080, 32, 60); 
     
-    osi.diplay.changeRes(
+    while(!osi.flags.keyPress)
+      osi.checkMsg();
+
+    osi.display.restoreRes(&osi.win[0], &osi.display.monitor[0]); // change back to original resolution
+    // osi.display.restoreAllRes() can be a quicker way to restore all monitors original resolutions
 
 ###struct OSIMonitor members
 * _string name_ - The name or the description of the monitor (whatever can be found on each operating system).
