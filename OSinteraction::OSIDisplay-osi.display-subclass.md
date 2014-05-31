@@ -11,7 +11,7 @@ OSIDisplay holds data on every monitor connected to the system: every resolution
 
 * _OSIMonitor *primary_ - This will point to the OSIMonitor that is the primary monitor (usually the monitor that is on position 0x, 0y)
 
-* [_bool changeRes(..)_](https://github.com/alec101/OSInteraction/wiki/OSIDisplay::changeRes(..)-Resolution-change-functions#bool-changeresosiwindow-w-osimonitor-m-short-dx-short-dy-int8-bpp-short-freq-0) - Handles monitor resolution changes. check [OSIDisplay::changeRes() page]. Click on name for more info.
+* [_bool changeRes(..)_](https://github.com/alec101/OSInteraction/wiki/OSIDisplay::changeRes(..)-Resolution-change-functions#bool-changeresosiwindow-w-osimonitor-m-short-dx-short-dy-int8-bpp-short-freq-0) - Handles monitor resolution changes. Click on name for more info.
 
 * [_void restoreRes(..)_](https://github.com/alec101/OSInteraction/wiki/OSIDisplay::changeRes(..)-Resolution-change-functions#void-restoreresosiwindow-w-osimonitor-m) - Restores a monitor resolution to it's initial state (before program start). Click on name for more info.
 
