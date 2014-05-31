@@ -6,6 +6,8 @@ There are 20 total gamepad classes in Input class. The first 8 are reserved for 
 
 [Joystick class](https://github.com/alec101/OSInteraction/wiki/Input::Joystick-class) updates internal data for gamepads and gamewheels.
 
+At a first glance, the design of gamepad handling is too over-complicated, **but** a lot of thinking was put into it. Example: a split-screen game - player 1 uses a directInput compatible gamepad, player 2 uses an XInput compatible device. Player 1 would use in.gp[8] and player 2 would use in.gp[16]. Another neat thing, if a specific gamepad is discovered by both XInput and directInput, OSi lets the game/user choose which driver to use- it will be listed under both gamepads 8-15 and gamepads 16-19.
+
 Gamepad Members
 --------------
 
