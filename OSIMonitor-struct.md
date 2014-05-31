@@ -11,7 +11,7 @@
 * _OSIResolution original_ - The original resolution of the monitor - the one that is at program start.
 * _OSIResolution progRes_ - If changing to a new resolution, progRes will hold the new or 'program' resolution.
 
-original & progRes are to detect a resolution CHANGE, and ignore multiple resolution changes if already in requested resolution
+original & progRes are used to detect a resolution change, and ignore multiple resolution changes if already in requested resolution
 
 ###struct OSIResolution
 * _int dx, dy_ - resolution size
