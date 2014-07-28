@@ -10,17 +10,12 @@
 
 **Mode 3** - Direct Input - use in.m.update(), which uses DInput functions to update the mouse. It works only in Windows, ofc.
 
-* _bool useDelta_ - Setting this to true, will make the class use dx and dy variables. In combination with centering the mouse after every delta read, this can be used in a first person perspective game or something similar. Mouse position could be computed using these delta values. (x,y, oldx, oldy are still updated)
-
 * _int x, y_ - Current mouse position.
 * _int oldx, oldy_ - Previous mouse position - can be useful in many ways.
 
  delta x,y since last read. when program reads them, either set them to 0 after each read, or use getDx() & getDy()
-* _int dx, dy_ - Delta x and y since last read. After read, they must be set to 0, or call resetDeltas() at the end of the frame. Check _useDelta_ bool for further info.
-* _inline int getDx()_ Returns mouse delta movement on y axis, then resets it to 0.
-* _inline int getDy()_ Returns mouse delta movement on x axis, then resets it to 0.
-
-* _int wheel_ Wheel delta rotation in generic units. Get the number of units rotated then set <wheel> to 0; or use getWheelDu();
+* _int dx, dy_ - Delta x and y since last read. In combination with centering the mouse after every delta read, this can be used in a first person perspective game or something similar. Mouse position could be computed using these delta values.
+* _int wheel_ Wheel delta rotation in generic units.
 * _inline int getWheelDu()_ Returns wheel delta units, then resets it to 0
 * _struct Button b[MAX_MOUSE_BUTTONS]_ - This structure handles all mouse buttons. **b[_n_].down** is true if the button is currently pressed. **b[_n_].timeStart** - If the button is down, this holds the time in milliseconds it started to be pressed. **b[_n_].lastDT** - How long this button was down last time it was pressed, in milliseconds. **b[_n_].lastTimeStart** - When this button was down last time it was pressed. **b[_n_].lastTimeEnded** - When this button was released last time it was pressed. 
 
