@@ -16,7 +16,7 @@
 * _int oldx, oldy_ - Previous mouse position - can be useful in many ways.
 
  delta x,y since last read. when program reads them, either set them to 0 after each read, or use getDx() & getDy()
-* _int dx, dy_ - Delta x and y since last read. After read, they must be set to 0, or call getDx()/getDy() which sets them to 0. Check _useDelta_ bool for further info.
+* _int dx, dy_ - Delta x and y since last read. After read, they must be set to 0, or call resetDeltas() at the end of the frame. Check _useDelta_ bool for further info.
 * _inline int getDx()_ Returns mouse delta movement on y axis, then resets it to 0.
 * _inline int getDy()_ Returns mouse delta movement on x axis, then resets it to 0.
 
