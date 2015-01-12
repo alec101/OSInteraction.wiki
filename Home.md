@@ -1,7 +1,6 @@
 Welcome to the OSInteraction wiki!
 
-###It uses some classes from https://github.com/alec101/-utilClasses
------------------------------------------------------------------
+
 
 ***
 
