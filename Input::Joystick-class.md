@@ -13,6 +13,23 @@ The joystick class handles the gamepad and gamewheel classes too, it is up to th
 
 There are many types of joysticks / gamepads / gamewheels / other devices on the market, this way it should allow for a very wide variety to actually work. Today's games require strict 'x-box 360' pads or something similar, and they will just not even try to search for anything else, or customize the found pad (maybe it's a different model ... maybe has additional buttons...)
 
+Using a osiJoystick class
+-----------------------
+
+Activating a joystick
+------------------
+
+Updating a osiJoystick class
+-----------------------
+
+
+Tehnical data about joystick axis
+----------------------
+
+
+
+
+
 Joystick Members
 ---------------
 
@@ -51,4 +68,3 @@ Both XInput and Direct Input can be used at the same time. Yes, it is possible, 
 * `void aquire()` - Grabs exclusive control of the device (if possible). Used internally, mainly by `activate()`. 
 * `void unaquire()` - Ungrab exclusive control of the device. Used internally.
 * `void update()` - Main update function. This is called by `in.update()` if the joystick is active, to update it's internal values. This updates the linked Gamepad and Gamewheel classes. Ex: `in.j[1].update()` updates both `in.gp[1]` and `in.gw[1]`. Calling `in.update()` is recommended.
-
