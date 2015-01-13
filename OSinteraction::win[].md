@@ -17,8 +17,6 @@ The first window that is created is auto-set to be the primary program window. '
 
 * _short dx, dy_ - Width (dx) and height (dy) of the window. If the window is a fullscreen [MODE 2] or [MODE 3] window, these vars will be the same as the monitor resolution size the window is drawn on. In [MODE 4] these will be the size of the whole virtual desktop (combined size of all the monitors sizes). In [MODE 1] these will hold the window size.
 
-* _int8 bpp_ - The number of bits per pixel OpenGL uses when drawing on this window. This might be scraped and only 32bpp will be used, because 16bpp is rapidly losing ground, if used at all.
-
 * _short freq_ - Same as the monitor frequency the window is on.
 
 * _int8 mode_ - The type or mode of the window: **[MODE 1]** normal, resizable window. **[MODE 2]** fullscreen; **[MODE 3]** windowed fullscreen - in this mode, the monitor resolution will not be changed and alt-tabbing is instant; **[MODE 4]** full virtual desktop - the window will span on the whole virtual desktop. Monitor resolutions are not changed in this mode, alt-tabbing is instant.
