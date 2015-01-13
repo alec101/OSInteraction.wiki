@@ -1,4 +1,4 @@
-###class OSIWindow / osi.win[].
+###class osiWindow / osi.win[].
 
  This subclass holds every characteristics of an OpenGL window. There are 64 OSIWindow classes in osi. 
 
