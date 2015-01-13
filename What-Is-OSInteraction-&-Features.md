@@ -1,20 +1,17 @@
 What is OSInteraction?
 ----------------------
-  Operating System Interaction - OSI - a combination of C++ classes that ease the access to OpenGL, Human-Interface-Devices (HIDs - mouse/keyboard/joystick/gamepad/gamewheel), system monitors / GPU info and very useful system functions.
+  Operating System Interaction - OSI - a combination of C++ classes that ease the access to OpenGL, Human-Interface-Devices (HIDs - mouse / keyboard / joystick / gamepad / gamewheel), system monitors / GPU info and very useful system functions.
 
-    "Useful system functions" explained: 
+'Useful system functions' explained: 
 You need a precise timer function. In Windows you would use QueryPerformanceCounter(), in Linux you would use clock_gettime(), in MacOS you would use mach_absolute_time(). With OSI, you would use just one function, osi.getNanosecs(), that knows to choose between one of the system functions to get a very precise timer (in nanoseconds) since OS boot.
-
-
-
-    One simple code - works on every OS
-
 
   It has similarities with SDL, but many nice features that SDL does not have - the most important being multi-monitor / multi-GPU rendering - you have a list of every GPU/monitor and can VERY easily create a context on each graphics card and a window on each monitor and render with all available system power.
 
 OSI was built to be FAST, have SIMPLE and easily READABLE CODE.
 
 Everything is highly commented, so learning / understanding / copying from it, is very easy.
+
+One simple code - works on every OS
 
 
 SOME features:
