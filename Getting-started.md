@@ -47,7 +47,7 @@ Mouse is handled by [Input::Mouse class](https://github.com/alec101/OSInteractio
 
 [Joysticks](https://github.com/alec101/OSInteraction/wiki/Input::Joystick-class) / [Gamepads](https://github.com/alec101/OSInteraction/wiki/Input::Gamepad-class) / Gamewheels are handled by Input class (`in.j[], in.gp[], in.gw[]`)
 
-Monitor data is handled by [Display class](https://github.com/alec101/OSInteraction/wiki/OSinteraction::OSIDisplay-osi.display-subclass) (`osi.display`) (this includes resolution changes for monitors)
+Monitor / GPU info and functions are handled by [Display class](https://github.com/alec101/OSInteraction/wiki/OSinteraction::OSIDisplay-osi.display-subclass) (`osi.display`) (this includes resolution changes for monitors)
 
 Window data is handled by [Window class](https://github.com/alec101/OSInteraction/wiki/OSinteraction::win%5B%5D) (`osi.win[]`)  
 
