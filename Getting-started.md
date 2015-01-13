@@ -4,15 +4,14 @@
 
     int main() {
     
-      osi.display.populate(&osi);
-      osi.createGLWindow(&osi.win[0], &osi.display.monitor[0], "Win 0", 400, 400, 32, 1);
+      osi.createGLWindow(&osi.win[0], &osi.display.monitor[0], "Win 0", 400, 400, 1);
       in.init();
     
       while(1) {
         osi.checkMSG();
         in.update();
     
-        if(in.k.key[in.Kv.esc])
+        if(in.k.key[in.Kv.esc] || osi.flags.exit)
           break;
       }
     }
@@ -21,11 +20,9 @@
 
 Let's analyze each line:
 
-`#include "../OSInteraction/source/pch.h"` - will include every header needed by osi
+`#include "osinteraction.h"' - will include every header needed by osi
 
-`osi.display.populate(&osi);` - this reads every monitor the system has, checks every resolution it supports; basically everything linked to displays
-
-`osi.createGLWindow(&osi.win[0], &osi.display.monitor[0], "Win 0", 400, 400, 32, 1);` - creates an OpenGL window (osi.win[0]) on monitor 0. Window will have the size of 400x400 and oGL will use 32 bits per pixel for rendering. The last parameter sets the window 'mode' as 1, which is 'windowed' (2 is fullscreen, 3 is fullscreen window, 4 will span the window on all monitors the system has)
+`osi.createGLWindow(&osi.win[0], &osi.display.monitor[0], "Win 0", 400, 400, 1);` - creates an OpenGL window (osi.win[0]) on monitor 0. Window will have the size of 400x400. The last parameter sets the window 'mode' as 1, which is 'windowed' (2 is fullscreen, 3 is fullscreen window, 4 will span the window on all monitors the system has)
 
 `in.init();` - initializes the Input class, which handles every HID (mouse, keyboard, joysticks, gamepads, gamewheels). It must be called after the main window is created
 
