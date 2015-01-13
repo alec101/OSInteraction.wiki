@@ -1,5 +1,5 @@
 ###class osiWindow / osi.win[].
-
+!!!!!!!!!!!!!!OUTDATED !!!!!!!!!!! primWin pointer in osi, points to the primary window, that can be any osiWindow
  This subclass holds every characteristics of an OpenGL window. There are 64 OSIWindow classes in osi. 
 
 The first one, **osi.win[0], is a special window, the primary window**. This primary window MUST be created, using osi.createGLwindow() function. It should be the main window of the program. If other windows are created, osi.win[0] **must be created first**.
