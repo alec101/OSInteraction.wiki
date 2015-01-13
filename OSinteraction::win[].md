@@ -1,5 +1,5 @@
 ###class osiWindow / osi.win[].
-!!!!!!!!!!!!!!OUTDATED !!!!!!!!!!! primWin pointer in osi, points to the primary window, that can be any osiWindow
+
  This subclass holds every characteristics of an OpenGL window. There is an array of 64 osiWindow classes in osi. Any of these windows can be used to create a oGL window.
 
 The first window that is created is auto-set to be the primary program window. 'osi.primWin' will point to this primary window, once it is created
