@@ -2,7 +2,7 @@ Overview
 -------
  This class handles everything about gamepads.
 
-There are 20 total gamepad classes in Input class. The first 8 are reserved for system managed gamepads, the next 8 are used for Direct Input compatible gamepads, and the final 4 are used for XInput compatible gamepads. Under Linux and Mac, only the first 8 are used atm, as these systems have no other type drivers, like Windows.
+There are 20 total gamepad classes in Input class. The first 8 are reserved for system managed gamepads, the next 8 are used for Direct Input compatible gamepads, and the final 4 are used for XInput compatible gamepads. Under Linux and Mac, only the first 8 are used atm, as these systems have no other type of drivers, like in Windows.
 
 [Joystick class](https://github.com/alec101/OSInteraction/wiki/Input::Joystick-class) updates internal data for gamepads and gamewheels.
 
