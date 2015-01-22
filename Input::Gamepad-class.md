@@ -13,17 +13,29 @@ Usage
 
 In order to use a gamepad, you need to check if it's 'mode' var is not 0. If it's mode is 1, 2 or 3, it means there's a physical gamepad attached and this particular gamepad slot handles it. If it's mode is 0, it means no gamepad is attached to this slot.
 
-    if(in.gp[0].mode) {
-      // there's a gamepad connected to this slot
+    if(in.gp[0].mode)       // there's a gamepad connected to this slot ?
       in.gp[0].activate();  // activate this gamepad, signaling osi to update it's internal values (axis/buttons)
 
       // main game loop
       while(1) {
         in.update(); // updates mouse/keyboard and _all active joysticks/gamepads/gamewheels_
-
+        // now you can read it's status (axis/buttons)
+        if(in.gp[0].but[0])
+          printf("button 0 is pressed\n");
+        if(in.gp[0].rx== 32767)
+          printf("gamepad0 right stick x axis is all the way to the right\n");
       }
-
     }
+
+###Gamepad axis
+
+Let's say a DirectInput gamepad is connected to in.gp[8] (directInput gamepads are on slots 8-15).
+
+It's in.gp[8].mode would be 2
+
+in.gp[8].lx is the left stick, x axis (lx = left stick x). It's value range is from -32767 to +32767.
+in.gp[8].ly is the left stick, y axis (ly = left stick y). It's value range is from -32767 to +32767.
+in.gp[8].rx is the right stick x axis (rx = right stick x). It's value range is from -32767 to +32767.
 
 
 
