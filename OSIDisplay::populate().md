@@ -1,4 +1,4 @@
- This function **must be called before any OpenGL window creation**. It will fill or 'populate' every variable in osi.display class. It basically scans for all monitors on the system.
+ This function is auto-called by the osinteraction constructor. It fills or 'populates' every variable in osi.display class. It basically scans for all monitors on the system. This function can be called multiple times to rescan everything.
 
  Every monitor resolution size is sorted by size, same with frequencies each resolution size supports.
 
