@@ -29,14 +29,17 @@ In order to use a gamepad, you need to check if it's 'mode' var is not 0. If it'
 
 ###Gamepad axis
 
-Let's say a DirectInput gamepad is connected to in.gp[8] (directInput gamepads are on slots 8-15).
+Let's say a DirectInput gamepad is connected to `in.gp[8]` (directInput gamepads are on slots 8-15).
 
-It's in.gp[8].mode would be 2
+It's `in.gp[8].mode` would be 2
 
-in.gp[8].lx is the left stick, x axis (lx = left stick x). It's value range is from -32767 to +32767.
-in.gp[8].ly is the left stick, y axis (ly = left stick y). It's value range is from -32767 to +32767.
-in.gp[8].rx is the right stick x axis (rx = right stick x). It's value range is from -32767 to +32767.
+`in.gp[8].lx` is the left stick, x axis (lx = left stick x). It's value range is from -32767 to +32767.
 
+`in.gp[8].ly` is the left stick, y axis (ly = left stick y). It's value range is from -32767 to +32767.
+
+`in.gp[8].rx` is the right stick x axis (rx = right stick x). It's value range is from -32767 to +32767.
+
+`in.gp[8].ry` is the right stick y axis (ry = right stick y). It's value range is from -32767 to +32767.
 
 
 
