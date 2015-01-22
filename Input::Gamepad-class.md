@@ -47,6 +47,8 @@ It's `in.gp[8].mode` would be 2
 
 `in.gp[8].pov' is the D-pad. It's value is in degrees * 100, so if the up button is pressed, up is at 0 degrees. If the down button is pressed, the down button is at 180 degrees * 100= 18000. The left button would be at 90 degrees, therefore it's value would be 90*100= 9000, etc.
 
+The D-pad 'null' position or 
+
 `in.gp[8].u` and `in.gp[8].v` are the 'u' and 'v' axis. Maybe in the future the gamepads will have an aditional axis, who knows. Atm, not used, but it's updated with the drivers.
 
 
@@ -70,16 +72,19 @@ Gamepad Members
 * `long lt, rt` - Left and right triggers. Ranges 0 to +65534.
 * `long u, v` - Extra axis, OSi tries to update. Ranges -32767 to +32767.
 * `long pov` - Point of view hat in degrees. 0 is up, 180 down. Ranges 0 to 35900 (degrees x 100), -1 is the null position.
-* `uchar *b` - Buttons state. 0 means button is up, or depressed, any other positive value means the button is pressed. There are  MAX_JOYSTICK_BUTONS  number of buttons.
-* `long bPressure[]` - If the button is pressed, it holds the button pressure, values from 0 to 65534. I honestly didn't know this existed...
-* `uint64 bTime[]` - Holds the time when the button started to be pressed.
-* `uchar *lastCheck` - Holds the previous button states, same as  b[] . Mainly used internally, to know if a button just changed state, but could be useful for a program too.
-* `ButPressed lastBut[]` -  - This is a history of last 16 or so buttons that were pressed ( MAX_KEYS_LOGGED ). It can be used to know if the user double tapped a button as it holds the time every button was pressed and released and how long it was held pressed, for example. Many other useful things can be done with this history (combos etc).
+* `uint8_t *but` - Buttons state. 0 means button is up, or depressed, any other positive value means the button is pressed. There are  MAX_JOYSTICK_BUTONS  number of buttons.
+* `int32_t butPressure[]` - If the button is pressed, it holds the button pressure, values from 0 to 65534. I honestly didn't know this existed...
+* `uint64 butTime[]` - Holds the time when the button started to be pressed.
+* `uchar *butPrev` - Holds the previous button states, same as  b[] . Mainly used internally, to know if a button just changed state, but could be useful for a program too.
+* `osiButLog butLog[]` -  - This is a history of last 16 or so buttons that were pressed ( MAX_KEYS_LOGGED ). It can be used to know if the user double tapped a button as it holds the time every button was pressed and released and how long it was held pressed, for example. Many other useful things can be done with this history (combos etc).
 
 * `void activate()` - Activates the gamepad, if it's mode is not 0, signaling to update internal values & grabs exclusive control of the gamepad if the driver has the possibility.
 * `void deactivate()` - Deactivates & ungrabs exclusive control of the gamepad
-* `void resetButtons()` - Clears all button buffers & resets logged buttons. Used in case of alt-tab or something similar, automatically. Can be useful to call in a specific scenarios.
-
+* `void resetButtons()` - Clears all button buffers & resets logged buttons. Used in case of alt-tab or something 
+similar, automatically. Can be useful to call in a specific scenarios.
+* `void resetAxis()` - resets all gamepad axis to 0 / null position.
+* `bool grab()` - grab exclusive control of the device (if possible). By default joysticks/gamepads/gamewheels are auto-grabbed
+* `bool ungrab()` - lose exclusive control of the device.
 -
 * `void update()` - Internal - see Joystick class 
 * `void aquire()` - Internal - see Joystick class
