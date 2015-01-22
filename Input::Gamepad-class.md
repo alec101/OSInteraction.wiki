@@ -41,6 +41,19 @@ It's `in.gp[8].mode` would be 2
 
 `in.gp[8].ry` is the right stick y axis (ry = right stick y). It's value range is from -32767 to +32767.
 
+`in.gp[8].lt` is the left trigger (lt = left trigger). It's value range is from 0 to 65534.
+
+`in.gp[8].rt` is the right trigger (rt = right trigger). It's value range is from 0 to 65534.
+
+`in.gp[8].pov' is the D-pad. It's value is in degrees * 100, so if the up button is pressed, up is at 0 degrees. If the down button is pressed, the down button is at 180 degrees * 100= 18000. The left button would be at 90 degrees, therefore it's value would be 90*100= 9000, etc.
+
+`in.gp[8].u` and `in.gp[8].v` are the 'u' and 'v' axis. Maybe in the future the gamepads will have an aditional axis, who knows. Atm, not used, but it's updated with the drivers.
+
+
+
+
+
+
 
 
 
