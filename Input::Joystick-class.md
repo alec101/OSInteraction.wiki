@@ -49,19 +49,9 @@ It's `in.j[8].mode` would be 2
 
 There are some extra axis, x2, y2, u and v. these are extra axis, they are updated if they are present on the physical joystick.
 
+###osiJoystick buttons
 
-Activating a joystick
-------------------
-
-Updating a osiJoystick class
------------------------
-
-Tehnical data about joystick axis
-----------------------
-
-
-
-
+`in.j[8].maxButtons` holds the maximum number of buttons present on the joystick. `in.j[8].but[0]` to `in.j[8].but[maxButtons- 1]` are all the possible joystick buttons.
 
 Joystick Members
 ---------------
