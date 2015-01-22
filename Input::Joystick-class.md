@@ -69,25 +69,25 @@ Joystick Members
 Both XInput and Direct Input can be used at the same time. Yes, it is possible, do not listen what the lazy companies tell you :)
 
 * `string name` - Joystick name (product name). Just that.
-* `short maxButtons` - The number of buttons the joystick has.
+* `int16 maxButtons` - The number of buttons the joystick has.
 * `bool active` - If true, the joystick is being active and updated. Use `in.j[_n_].activate()` to switch it on.
-* `long x, y` - Main joystick stick x axis and y axis. Ranges from -32767 to +32767.
-* `long x2, y2` - A secondary axis, usually not used, but it is reserved for future. (range -32767 to +32767)
-* `long throttle` - The joystick throttle or 3rd axis. Ranges from 0 to 65534
-* `long rudder` - The joystick rudder or 4th axis. Ranges from 0 to 65534
-* `long u, v` - Reserved, they might be active on some joysticks. Ranges from -32767 to +32767
-* `long pov` - Point of view hat. It is an angle, in degrees. 0 is pointing up, 90 pointing right, etc. The values can be very accurate (from degree to degree). Ranges from 0 to 35900 (degrees multiplied by 100, for reserved accuracy).
-* `uchar *b` - Buttons state. 0 means button is up, or depressed, any other positive value means the button is pressed. There are `MAX_JOYSTICK_BUTONS` number of buttons.
-* `long bPressure[]` - If the button is pressed, it holds the button pressure, values from 0 to 65534. I honestly didn't know this existed...
-* `uint64 bTime[]` - Holds the time when the button started to be pressed
-* `uchar *lastCheck` - Holds the previous button states, same as `b[]`. Mainly used internally, to know if a button just changed state, but could be useful for a program too.
-* `ButPressed lastBut[]` - This is a history of last 16 or so buttons that were pressed (`MAX_KEYS_LOGGED`). It can be used to know if the user double tapped a button as it holds the time every button was pressed and released and how long it was held pressed, for example. Many other useful things can be done with this history (combos etc)
+* `int32 x, y` - Main joystick stick x axis and y axis. Ranges from -32767 to +32767.
+* `int32 x2, y2` - A secondary axis, usually not used, but it is reserved for future. (range -32767 to +32767)
+* `int32 throttle` - The joystick throttle or 3rd axis. Ranges from 0 to 65534
+* `int32 rudder` - The joystick rudder or 4th axis. Ranges from 0 to 65534
+* `int32 u, v` - Reserved, they might be active on some joysticks. Ranges from -32767 to +32767
+* `int32 pov` - Point of view hat. It is an angle, in degrees. 0 is pointing up, 90 pointing right, etc. The values can be very accurate (from degree to degree). Ranges from 0 to 35900 (degrees multiplied by 100, for reserved accuracy).
+* `uchar *but` - Buttons state. 0 means button is up, or depressed, any other positive value means the button is pressed. There are `MAX_JOYSTICK_BUTONS` number of buttons.
+* `long butPressure[]` - If the button is pressed, it holds the button pressure, values from 0 to 65534. I honestly didn't know this existed...
+* `uint64 butTime[]` - Holds the time when the button started to be pressed
+* `uchar *butPrev` - Holds the previous button states, same as `but[]`. Mainly used internally, to know if a button just changed state, but could be useful for a program too.
+* `osiButLog butLog[]` - This is a history of last 16 or so buttons that were pressed (`MAX_KEYS_LOGGED`). It can be used to know if the user double tapped a button as it holds the time every button was pressed and released and how long it was held pressed, for example. Many other useful things can be done with this history (combos etc)
 
 
 * `void activate()` - Activates the joystick, **if it's mode is not 0**, signaling to update internal values & grabs exclusive control of the Joystick if the driver has the possibility.
 * `void deactivate()` - Deactivates & ungrabs exclusive control of the joystick
   
 * `void resetButtons()` - Clears all button buffers & resets logged buttons. Used in case of alt-tab or something similar, automatically. Can be useful to call in a specific scenarios.
-* `void aquire()` - Grabs exclusive control of the device (if possible). Used internally, mainly by `activate()`. 
-* `void unaquire()` - Ungrab exclusive control of the device. Used internally.
+* `void grab()` - Grabs exclusive control of the device (if possible). Used internally, mainly by `activate()`. By default, all joysticks/gamepads/gamewheels are auto-grabbed.
+* `void ungrab()` - Ungrab exclusive control of the device. Used internally.
 * `void update()` - Main update function. This is called by `in.update()` if the joystick is active, to update it's internal values. This updates the linked Gamepad and Gamewheel classes. Ex: `in.j[1].update()` updates both `in.gp[1]` and `in.gw[1]`. Calling `in.update()` is recommended.
