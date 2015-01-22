@@ -13,17 +13,17 @@ Usage
 
 In order to use a gamepad, you need to check if it's 'mode' var is not 0. If it's mode is 1, 2 or 3, it means there's a physical gamepad attached and this particular gamepad slot handles it. If it's mode is 0, it means no gamepad is attached to this slot.
 
-`if(in.gp[0].mode) {
-   // there's a gamepad connected to this slot
-   in.gp[0].activate();  // activate this gamepad, signaling osi to update it's internal values (axis/buttons)
+    if(in.gp[0].mode) {
+      // there's a gamepad connected to this slot
+      in.gp[0].activate();  // activate this gamepad, signaling osi to update it's internal values (axis/buttons)
 
-  // main game loop
-  while(1) {
-    in.update(); // updates mouse/keyboard and _all active joysticks/gamepads/gamewheels_
+      // main game loop
+      while(1) {
+        in.update(); // updates mouse/keyboard and _all active joysticks/gamepads/gamewheels_
 
-  }
+      }
 
-}`
+    }
 
 
 
