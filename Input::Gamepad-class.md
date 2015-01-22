@@ -51,11 +51,29 @@ The D-pad 'null' position or
 
 `in.gp[8].u` and `in.gp[8].v` are the 'u' and 'v' axis. Maybe in the future the gamepads will have an aditional axis, who knows. Atm, not used, but it's updated with the drivers.
 
+###Gamepad buttons
 
+The same in.gp[8] would have `in.gp[8].maxButtons` number of buttons. Xbox and Playstation compatible gamepads butons were unified so on both type of gamepads `in.gp[8].but[0]` has the same physical slot.
 
+`in.gp[8].but[0] - Xbox X / PS3 square button
 
+`in.gp[8].but[1] - Xbox A / PS3 X button
 
+`in.gp[8].but[2] - Xbox B / PS3 circle button
 
+`in.gp[8].but[3] - Xbox Y / PS3 triangle button
+
+`in.gp[8].but[4] - Xbox/PS3 left shoulder/bumper
+
+`in.gp[8].but[5] - Xbox/PS3 right shoulder/bumper
+
+`in.gp[8].but[6] - Xbox back / PS3 select button
+
+`in.gp[8].but[7] - Xbox start / PS3 start button
+
+`in.gp[8].but[8] - Xbox/PS3 left stick push button
+
+`in.gp[8].but[9] - Xbox/PS3 right stick push button
 
 
 
@@ -85,6 +103,7 @@ similar, automatically. Can be useful to call in a specific scenarios.
 * `void resetAxis()` - resets all gamepad axis to 0 / null position.
 * `bool grab()` - grab exclusive control of the device (if possible). By default joysticks/gamepads/gamewheels are auto-grabbed
 * `bool ungrab()` - lose exclusive control of the device.
+
 -
 * `void update()` - Internal - see Joystick class 
 * `void aquire()` - Internal - see Joystick class
