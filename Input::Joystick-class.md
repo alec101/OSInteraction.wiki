@@ -16,12 +16,45 @@ There are many types of joysticks / gamepads / gamewheels / other devices on the
 Using a osiJoystick class
 -----------------------
 
+In order to use a joystick, you need to check if it's 'mode' var is not 0. If it's mode is 1, 2 or 3, it means there's a physical joystick attached and this particular joystick slot handles it. If it's mode is 0, it means no joystick is attached to this slot.
+
+    if(in.j[0].mode)       // there's a joystick connected to this slot ?
+      in.j[0].activate();  // activate this joystick , signaling osi to update it's internal values (axis/buttons)
+
+      // main game loop
+      while(1) {
+        in.update(); // updates mouse/keyboard and _all active joysticks/gamepads/gamewheels_
+        // now you can read it's status (axis/buttons)
+        if(in.j[0].but[0])
+          printf("joystick 0 button 0 is pressed\n");
+        if(in.j[0].rx== 32767)
+          printf("joystick 0 right stick x axis is all the way to the right\n");
+      }
+    }
+
+###Joystick axis
+Let's say a DirectInput joystick is connected to `in.j[8]` (directInput joysticks are on slots 8-15).
+
+It's `in.j[8].mode` would be 2
+
+`in.j[8].x` is the main stick x axis. It's value range is from [-32767 0null +32767].
+
+`in.j[8].y` is the main stick y axis. It's value range is from [-32767 0null +32767].
+
+`in.j[8].throttle` joystick throttle. Value range [-32767 0null +32767].
+
+`in.j[8].rudder` joystick rudder. Value range [-32767 0null +32767].
+
+`in.j[8].pov` point-of-view hat. The value is in degrees *100 for extra precision [-1null 0 +35999].
+
+There are some extra axis, x2, y2, u and v. these are extra axis, they are updated if they are present on the physical joystick.
+
+
 Activating a joystick
 ------------------
 
 Updating a osiJoystick class
 -----------------------
-
 
 Tehnical data about joystick axis
 ----------------------
