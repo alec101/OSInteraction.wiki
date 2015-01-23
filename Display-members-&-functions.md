@@ -71,6 +71,7 @@ Restores all monitors on the system to their original resolution (if they have b
 ### `bool changePrimary(int16 dx, int16 dy, int16 freq= 0)`
 Change resolution for the primary monitor. It calls changeRes() with the specified values, for osi.primWin and osi.display.monitor[] that has **isPrimary** set to true.
 
-- 
+-
 ### `void restorePrimary()`
 Restores the primary monitor to original resolution.
+
