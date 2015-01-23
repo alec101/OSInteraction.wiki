@@ -17,13 +17,16 @@ Welcome to the OSInteraction wiki!
 The 'core' of this project. General functions, OpenGL functions that have OS specific names/parameters, high performance timers, important program flags, etc.
 
 ###Members
+* [settings]()
 * [path](https://github.com/alec101/OSInteraction/wiki/OSInteraction::path)
+* [cmdLine, argc, **argv]()
 * [OSIDisplay display](https://github.com/alec101/OSInteraction/wiki/OSinteraction::OSIDisplay-osi.display-subclass)
 * [OSIWindow win[]](https://github.com/alec101/OSInteraction/wiki/OSinteraction::win%5B%5D)
 * [primWin](https://github.com/alec101/OSInteraction/wiki/OSinteraction::win%5B%5D)
 * [present](https://github.com/alec101/OSInteraction/wiki/OSInteraction::present-&-OSInteraction::eventTime)
 * [eventTime](https://github.com/alec101/OSInteraction/wiki/OSInteraction::present-&-OSInteraction::eventTime)
 * [flags struct](https://github.com/alec101/OSInteraction/wiki/OSInteraction::flags-struct)
+* [glRenderers, *glr]()
 
 ###Member functions
 * [checkMSG()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-1)
@@ -34,6 +37,7 @@ The 'core' of this project. General functions, OpenGL functions that have OS spe
 * [primaryGLWindow()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-2)
 * [killPrimaryGLWindow()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-2)
 * [setProgramIcon()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-1)
+* [createSplashWindow()]()
 * [getNanosecs()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-1)
 * [getMicrosecs()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-1)
 * [getMillisecs()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-1)
@@ -47,6 +51,11 @@ The 'core' of this project. General functions, OpenGL functions that have OS spe
 * [bool glMakeCurrent(OSIWindow *w)](https://github.com/alec101/OSInteraction/wiki/OSInteraction::glMakeCurrent(OSIWindow-*w))
 * bool glCreateRenderer(OSIWindow *w) WIP
 * bool glDestroyRenderer(OSIWindow *w) WIP
+* [osiRenderer *assignRenderer(osiWindow *w)]()
+* [osiRenderer *createRendererMon(osiMonitor *m)]()
+* [osiRenderer *createRendererWin(osiWindow *w)]()
+* [void delRenderer(osiRenderer *)]()
+
 
 ## Display
 
