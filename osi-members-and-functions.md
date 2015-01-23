@@ -39,7 +39,7 @@ WIP: glMakeCurrent will be expanded to work with pixel buffers, not only windows
 
  Calling checkMSG() **updates mouse & keyboard** data (keys pressed, mouse position, everything) when in mode 1 (default).  
 
- This function, also updates [osi.present](!!!!!!!!!!!!!!!!!!!!!!!!!!!!!) variable, that holds current time in nanoseconds since system start.
+ This function, also updates [osi.present](https://github.com/alec101/OSInteraction/wiki/osi-members-and-functions#uint64_t-osipresent) variable, that holds current time in nanoseconds since system start.
 
   Returns true if any message/event was processed.
 
