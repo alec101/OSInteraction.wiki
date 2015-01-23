@@ -19,7 +19,7 @@
 
 
 ###void setProgramIcon(string file)
- WIP - olny windows variant works ATM
+  Sets the program icon. This function must be called before any window is created. There's the option to set the window icon with osiWindow::setIcon(fileName) function too, for each window, after it's created. The supported file images are PNG/TGA with formats RGB 24bit or RGBA 32bit.
 
 
 ###void getNanosecs(uint64 *out) / void getMicrosecs(uint64 *out) / void getMillisecs(uint64 *out)
