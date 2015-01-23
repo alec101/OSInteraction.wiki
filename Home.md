@@ -57,7 +57,7 @@ The 'core' of this project. General functions, OpenGL functions that have OS spe
 * [void delRenderer(osiRenderer *)]()
 
 
-## Display
+## osiDisplay
 
 ###Overview
 It handles everything about monitors - number of monitors, resolutions each monitor supports, frequencies, position on the 'virtual desktop' and functions to change monitor resolution.
@@ -66,8 +66,8 @@ It handles everything about monitors - number of monitors, resolutions each moni
 * [short nrMonitors](https://github.com/alec101/OSInteraction/wiki/OSinteraction::OSIDisplay-osi.display-subclass)
 * short nrCards WIP
 * [short vx0, vy0, vdx, vdy](https://github.com/alec101/OSInteraction/wiki/OSinteraction::OSIDisplay-osi.display-subclass)
-* [OSIMonitor *monitor](https://github.com/alec101/OSInteraction/wiki/OSIMonitor-struct)
-* [OSIMonitor *primary](https://github.com/alec101/OSInteraction/wiki/OSinteraction::OSIDisplay-osi.display-subclass)
+* [osiMonitor *monitor](https://github.com/alec101/OSInteraction/wiki/OSIMonitor-struct)
+* [osiMonitor *primary](https://github.com/alec101/OSInteraction/wiki/OSinteraction::OSIDisplay-osi.display-subclass)
 * chainList renderer WIP
 * Renderer rData WIP
 
@@ -80,7 +80,7 @@ It handles everything about monitors - number of monitors, resolutions each moni
 * [void restorePrimary()](https://github.com/alec101/OSInteraction/wiki/OSDisplay::changeRes(..)-Resolution-change-functions)
 * bool isRendererInUse(uint glRender) WIP
 
-## Input
+## osiInput
 
 ###Overview
 This class holds together every human-interface-device (HID): mouse, keyboard, joysticks, gamepads, gamewheels, holds the numbers of joysticks/gamepads/gamewheels connected to the system and has functions to scan for hot-plugged HIDs, read HID changes (button presses, movement, etc)
@@ -92,11 +92,11 @@ This class holds together every human-interface-device (HID): mouse, keyboard, j
 * [void resetPressedButtons()](https://github.com/alec101/OSInteraction/wiki/Input::resetPressedButtons())
 
 ###Members
-* [Mouse m (sub)class](https://github.com/alec101/OSInteraction/wiki/Input::Mouse-class)
-* [Keyboard k (sub)class](https://github.com/alec101/OSInteraction/wiki/Input::Keyboard-class)
-* [Joystick j (sub)class array](https://github.com/alec101/OSInteraction/wiki/Input::Joystick-class)
-* [GamePad gp (sub)class array](https://github.com/alec101/OSInteraction/wiki/Input::Gamepad-class)
-* GameWheel gw (sub)class array - WIP / partially updated, see Joystick
+* [osiMouse m (sub)class](https://github.com/alec101/OSInteraction/wiki/Input::Mouse-class)
+* [osiKeyboard k (sub)class](https://github.com/alec101/OSInteraction/wiki/Input::Keyboard-class)
+* [osiJoystick j (sub)class array](https://github.com/alec101/OSInteraction/wiki/Input::Joystick-class)
+* [osiGamePad gp (sub)class array](https://github.com/alec101/OSInteraction/wiki/Input::Gamepad-class)
+* osiGameWheel gw (sub)class array - WIP / partially updated, see Joystick
 * [struct _Kv Kv](https://github.com/alec101/OSInteraction/wiki/OSinput::member-variables#struct-_kv-kv)
 * [string mode1Name](https://github.com/alec101/OSInteraction/wiki/OSinput::member-variables#string-mode1name-mode2name-string-mode3name)
 * [string mode2Name](https://github.com/alec101/OSInteraction/wiki/OSinput::member-variables#string-mode1name-mode2name-string-mode3name)
