@@ -10,23 +10,22 @@ osiSettings detailed
 
 ###osi.settings.renderer
 
-* `int minVerMajor`                /// [default= 3]
-* `int minVerMinor`                /// [default= 2]
-* `bool oneRendererPerGPU`         /// [default] - autocreates a renderer - if a renderer is already created on window's GPU, it uses that renderer
-* `bool oneRendererPerMonitor`     /// if no info on GPU's, this is the fallback - autocreates a renderer - one renderer per monitor and assigns it to the next created window
-* `bool oneRendererPerWin`         /// set this to create one renderer per each next created windows
-* `bool oneRenderer`               /// set this to create only one renderer / use existing renderer when creating windows
-* `bool noAutocreateRenderer`      /// no renderer autocreated - you must manually create a renderer and for each window you must set osiWindow::glr pointer to point to a manually created renderer
-* `osiRenderer *customRenderer`    /// [default NULL] - when creating the next window(s), use this renderer instead (oneRendererPerXXX/oneRenderer are ignored)
-* `osiRenderer *shareGroup`        /// [default NULL] - after a renderer is created, you can set this pointer to point to it, and the next created renderers will share data (wglShareLists / etc)
-* `bool legacyCompatibility`       /// [default true] - using legacy (OpenGL 1.0 - 2.x) functions. If set to false, the old ways to draw stuff will not work.
-* `bool debugRenderer`             /// [default false] - slower opengl context, but lots of bug checks and reports. used when developing applications
-* `void setOneRenderer()`           { oneRenderer= true;  oneRendererPerGPU= false; oneRendererPerMonitor= false; noAutocreateRenderer= false; oneRendererPerWin= false; customRenderer= NULL; }
-* `void setOneRendererPerGPU()`     { oneRenderer= false; oneRendererPerGPU= true;  oneRendererPerMonitor= false; noAutocreateRenderer= false; oneRendererPerWin= false; customRenderer= NULL; }
-* `void setOneRendererPerMonitor()` { oneRenderer= false; oneRendererPerGPU= false; oneRendererPerMonitor= true;  noAutocreateRenderer= false; oneRendererPerWin= false; customRenderer= NULL; }
-* `void setNoAutocreateRenderer()`  { oneRenderer= false; oneRendererPerGPU= false; oneRendererPerMonitor= false; noAutocreateRenderer= true;  oneRendererPerWin= false; customRenderer= NULL; }
-* `void setOneRendererPerWindow()`  { oneRenderer= false; oneRendererPerGPU= false; oneRendererPerMonitor= false; noAutocreateRenderer= false; oneRendererPerWin= true;  customRenderer= NULL; }
-* `void setCustomRenderer(osiRenderer *r)` { customRenderer= r; }
+* `int minVerMajor, int minVerMinor` - these can set the requested OpenGL context to a specific version. By default 3.2 (major=3 , minor=2) is set (OR 0 AND 0 - signaling to ignore- not shure atm what value it should be for default)
+* `bool oneRendererPerGPU` - when creating a window, just one renderer per GPU will be created. If a renderer is already present on a GPU (created by another window), and a new window is created on that same GPU, the renderer that is already present on that GPU will be used for rendering on the new window. DEFAULT value: true - this is the default behaviour of osi.
+* `bool oneRendererPerMonitor` - when a window is created, a maximum of one renderer per monitor will be created. If the monitor that the window will be created on already has a renderer created on it, this renderer will be used instead. DEFAULT value: false.
+* `bool oneRendererPerWin` - Set this to true and each window will have it's own renderer when it's created. DEFAULT value: false.
+* `bool oneRenderer` - Setting this will auto-create only one renderer, if no renderer is present, and each window that will be created will use the same renderer. DEFAULT value: false.
+* `bool noAutocreateRenderer` - No renderer will be created. You must manually create a renderer and for each window you must set `osiWindow::glr`. DEFAULT value: false.
+* `osiRenderer *customRenderer` - You can set this pointer to a custom-created renderer and the next window(s) will use this renderer. DEFAULT value: NULL.
+* `osiRenderer *shareGroup` - When a renderer is created, this renderer will be used for the glShareLists (wglShareLists/etc) and data will be shared with this shareGroup renderer. Keep this setting in mind if you want to create multiple windows/renderers - it's _very inportant_. DEFAULT value: NULL.
+* `bool legacyCompatibility` - When creating a 3.2+ OpenGL renderer, if this setting is set to false, old legacy functions (glBegin(GL_QUADS), glVertex()/ all OpenGL 1.0- 2.x functions that got deprecated) will not work anymore. If this is set to true, the compatibility extension ([ARB_compatibility](http://www.opengl.org/registry/specs/ARB/compatibility.txt)) will be active. Renderers with this setting on (not 100% shure), will work a little bit slower. DEFAULT value: true.
+* `bool debugRenderer` - Slower oGL context, but lots of bug checks and reports. Used when developing applications. DEFAULT value: false. (can't find how to make this work under MacOS atm)
+* `void setOneRenderer()` - Sets the `osi.settings.renderer.oneRenderer option to true, and all others to false.
+* `void setOneRendererPerGPU()` - Sets the `osi.settings.renderer.oneRendererPerGPU' option to true, and all others to false.
+* `void setOneRendererPerMonitor()` - Sets the `osi.settings.renderer.oneRendererPerMonitor` option to true and all others to false.
+* `void setNoAutocreateRenderer()` - Sets the `osi.settings.renderer.noAutocreateRenderer` option to true and all others to false.
+* `void setOneRendererPerWindow()` - Sets the `osi.settings.renderer.oneRendererPerWindow' option to true and all others to false.
+* `void setCustomRenderer(osiRenderer *r)` - Sets `osi.settings.renderer.customRenderer' pointer to a custom created renderer.
 
 
 
