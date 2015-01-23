@@ -2,9 +2,10 @@ LIST GOES HERE for functions, to link to this page, maybe link to top, too
 
 ##osinteraction member variables
 
-### [`osiSettings osi::settings`](!!!!!!!)
-### [`osiFlags osi::flags`](!!!!!!!)
-
+### [`osiSettings osi::settings`](https://github.com/alec101/OSInteraction/wiki/osi::settings)
+### [`osiFlags osi::flags`](https://github.com/alec101/OSInteraction/wiki/osi::flags-struct)
+### [`osiWindow osi::win[64]`](https://github.com/alec101/OSInteraction/wiki/osi::win%5B%5D)
+-
 ### `str8 osi::cmdLine`
 The full program command line string, untouched. Same as calling GetCommandLine() under Windows, but on the other systems, it is not that easy to get, therefore this was placed in osinteraction. The string internal format is UTF8, `cmdLine.d` is the string's buffer (uint8_t).
 
@@ -101,6 +102,5 @@ One of the key functions in any program that is using osi. It creates an OpenGL 
 * MODE 4: Fullscreen window on all monitors. Selecting this mode, will create the window, spanning it on all available monitors with the largest possible size. Parameters _dx_ and _dy_ will be **ignored** as the window size will be auto-computed. On systems with only 1 graphics card, this might be a faster/easier way to draw on multiple monitors than creating multiple windows on each monitor, but the latter is a viable option too.
 
 * `int16 freq` - Frequency of the monitor. By default is 0, meaning, the default frequency will be used. If no _default_ exists on a specific operating system, 60Hz will be tried, then 59Hz. If these 2 frequencies are not available, the first frequency in display.monitor[_n_] will be used. If there is a specified frequency, OSi will try to change the monitor resolution to match it.
-
 
 
