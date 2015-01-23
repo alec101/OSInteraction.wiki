@@ -13,33 +13,45 @@ struct InputNumbers {..} nr
 
 This struct holds all the found HIDs (joystick/gamepads/gamewheels), when the Input::populate() is called. There numbers for every driver that OSi handles. 
 
-### `nr.jFound` - total number of joysticks that were found.
+### `nr.jFound`
+total number of joysticks that were found.
 
-### `nr.gpFound` - total number of gamepads that were found.
+### `nr.gpFound`
+total number of gamepads that were found.
 
-### `nr.gwFound` - total number of gamewheels that were found.
+### `nr.gwFound`
+total number of gamewheels that were found.
 
-### `nr.jOS` - number of mode 1 joysticks that were found (`in.j[0-7]`).
+### `nr.jOS`
+ number of mode 1 joysticks that were found (`in.j[0-7]`).
 
-### `nr.gpOS` - number of mode 1 gamepads that were found (`in.gp[0-7]`).
+### `nr.gpOS`
+ number of mode 1 gamepads that were found (`in.gp[0-7]`).
 
-### `nr.gwOS` - number of mode 1 gamewheels that were found (`in.gw[0-7]`).
+### `nr.gwOS`
+ number of mode 1 gamewheels that were found (`in.gw[0-7]`).
 
 Under Windows, mode 2 joysticks/pads/wheels are found/managed using Direct Input.
 
-### `nr.jT2` - number of mode 2 joysticks that were found (`in.j[8-15]`).
+### `nr.jT2`
+ number of mode 2 joysticks that were found (`in.j[8-15]`).
 
-### `nr.gpT2` - number of mode 2 gamepads that were found (`in.gp[8-15]`).
+### `nr.gpT2`
+ number of mode 2 gamepads that were found (`in.gp[8-15]`).
 
-### `nr.gwT2` - number of mode 2 gamewheels that were found (`in.gw[8-15]`).
+### `nr.gwT2`
+ number of mode 2 gamewheels that were found (`in.gw[8-15]`).
 
 Under Windows, mode 3 joysticks/pads/wheels are found/managed using XInput
 
-### `nr.jT3` - number of mode 3 joysticks that were found (`in.j[16-19]`).
+### `nr.jT3`
+ number of mode 3 joysticks that were found (`in.j[16-19]`).
 
-### `nr.gpT3` - number of mode 3 gamepads that were found (`in.gp[16-19]`).
+### `nr.gpT3`
+ number of mode 3 gamepads that were found (`in.gp[16-19]`).
 
-### `nr.gwT3` - number of mode 3 gamewheels that were found (`in.gw[16-19]`).
+### `nr.gwT3`
+ number of mode 3 gamewheels that were found (`in.gw[16-19]`).
 
 -
 ### `struct _Kv Kv`
