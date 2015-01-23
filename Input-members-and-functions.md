@@ -1,4 +1,4 @@
-#osiInput::init()
+##osiInput::init()
 
 
 Overview
@@ -12,7 +12,7 @@ Under Windows, this function initializes Direct Input, as it needs some function
 Under Mac, init() starts-up the API that handles all the HIDs.
 
 
-#void populate(bool scanMouseKeyboard= false)
+##void populate(bool scanMouseKeyboard= false)
 
 Overview
 --------
