@@ -17,7 +17,7 @@ Welcome to the OSInteraction wiki!
 The 'core' of this project. General functions, OpenGL functions that have OS specific names/parameters, high performance timers, important program flags, etc.
 
 ###Members
-* [settings]()
+* [settings](https://github.com/alec101/OSInteraction/wiki/osi::settings)
 * [path](https://github.com/alec101/OSInteraction/wiki/OSInteraction::path)
 * [cmdLine, argc, **argv]()
 * [osiDisplay display](https://github.com/alec101/OSInteraction/wiki/OSinteraction::OSIDisplay-osi.display-subclass)
