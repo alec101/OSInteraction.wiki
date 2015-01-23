@@ -88,6 +88,8 @@ It handles everything about monitors - number of monitors, resolutions each moni
 ###Overview
 This class holds together every human-interface-device (HID): mouse, keyboard, joysticks, gamepads, gamewheels, holds the numbers of joysticks/gamepads/gamewheels connected to the system and has functions to scan for hot-plugged HIDs, read HID changes (button presses, movement, etc)
 
+* [osiInput class Overview](https://github.com/alec101/OSInteraction/wiki/Input-class)
+* [osiInput class members and functions](https://github.com/alec101/OSInteraction/wiki/Input-members-and-functions)
 
               
 
