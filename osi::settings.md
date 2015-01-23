@@ -27,6 +27,26 @@ osiSettings detailed
 * `void setOneRendererPerWindow()` - Sets the `osi.settings.renderer.oneRendererPerWindow' option to true and all others to false.
 * `void setCustomRenderer(osiRenderer *r)` - Sets `osi.settings.renderer.customRenderer' pointer to a custom created renderer.
 
+### osi.settings.pixelFormat
 
+* `bool renderOnWindow` - Select a renderer that can draw on windows. All 3 types of renderOn... can be activated. DEFAULT: true.
+* `bool renderOnBitmap` - Select a renderer that can draw to bitmaps. DEFAULT: false.
+* `bool renderOnPBuffer` - Select a renderer that can draw on pixel buffers. DEFAULT: false.
+* `bool onlyAccelerated` - Create ONLY renderers that are hardware accelerated. DEFAULT: false.
+* `bool dblBuffer` - Create a double buffer for the window's front buffer. DEFAULT: true.
+* `int colorSize` - Color buffer size in bits (red + green + blue). DEFAULT: 24 - 8red 8green 8blue. On some systems, if selecting 32bits, RGBX is used and on others RGBA - RGBX discards the values that should be assigned for alpha. Better to just set the alphaSize value.
+* `int redSize` - Red pixel channel size in bits. DEFAULT: 8.
+* `int greenSize` - Green pixel channel size in bits. DEFAULT: 8.
+* `int blueSize` - Blue pixel channel size in bits. DEFAULT: 8.
+* `int alphaSize` - Alpha pixel channel size in bits. DEFAULT: 8.
+* `int depthSize` - Depth size in bits. DEFAULT: 16.
+* `int stencilSize` - Stencil size in bits. DEFAULT: 8.
+* `bool sampleBuffers` - If using MSAA. DEFAULT: false.
+* `int samples` - When using MSAA, this is the number of samples (2- 8). DEFAULT: 4.
+* `bool transparent` - Use transparency. DEFAULT: false;
+* `int transparentRedSize` - When using transparency, red channel size in bits. DEFAULT: 8.
+* `int transparentGreenSize` - When using transparency, green channel size in bits. DEFAULT: 8.
+* `int transparentBlueSize` - When using transparency, blue channel size in bits. DEFAULT: 8.
+* `int transparentAlphaSize` - When using transparency, alpha channel size in bits. DEFAULT: 8.
 
 
