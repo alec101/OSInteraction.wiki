@@ -23,3 +23,12 @@ The first window that is created is auto-set to be the primary program window. `
 
 * `osiMonitor *monitor` - Points to the monitor this window is drawn on. It is updated when osi.createGLwindow is called.
 
+###Functions
+
+* `void setName(const char *)` - Set's the window's title. Only UTF-8 strings are accepted
+* `bool setIcon(const char *)` - Sets the window icon from the specified filename (png/tga so far). In linux, icon must be set before the window is shown.
+* `void show()` - Show the window (default it is shown).
+* `void hide()` - Hide the window
+* `void move(int x, int y)` - Move the window to a virtual desktop position (bottom-left is 0,0).
+* `void resize(int dx, int dy)` - Resize the window.
+
