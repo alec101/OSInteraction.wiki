@@ -11,7 +11,13 @@ type: unsigned long long (64 bit)
 
 Holds the time when the last message or event was received from the operating system, in milliseconds. It is highly used internally by osi - not much use for it otherwise.
 
+## swap buffers? right?
+  Swaps the front and back buffers of the specified window. This function has different names and parameters under each operating system, therefore it is handled by OSi.
 
+* _OSIWindow *w_ - The window that will swap buffers.
+
+### void OSInteraction::swapPrimaryBuffers()
+  Swaps front and back buffers of the primary window (osi.win[0] or osi.primWin). Calls osi.swapBuffers(osi.primWin).
 
 ###bool checkMSG()
  This is one of the most important functions that must be called in the main program loop, or in a separate thread that does something similar, in order to **check and manage all system messages / events**.
