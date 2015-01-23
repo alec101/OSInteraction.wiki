@@ -18,8 +18,9 @@ The 'core' of this project. General functions, OpenGL functions that have OS spe
 
 ###Members
 * [settings](https://github.com/alec101/OSInteraction/wiki/osi::settings)
-* [path](https://github.com/alec101/OSInteraction/wiki/OSInteraction::path)
-* [cmdLine, argc, **argv]()
+* [path](https://github.com/alec101/OSInteraction/wiki/osi::cmdLine,-argc,-**argv,-path)
+* [cmdLine](https://github.com/alec101/OSInteraction/wiki/osi::cmdLine,-argc,-**argv,-path)
+* [argc, **argv](https://github.com/alec101/OSInteraction/wiki/osi::cmdLine,-argc,-**argv,-path)
 * [osiDisplay display](https://github.com/alec101/OSInteraction/wiki/OSinteraction::OSIDisplay-osi.display-subclass)
 * [osiWindow win[]](https://github.com/alec101/OSInteraction/wiki/OSinteraction::win%5B%5D)
 * [primWin](https://github.com/alec101/OSInteraction/wiki/OSinteraction::win%5B%5D)
