@@ -10,6 +10,8 @@ LIST GOES HERE for functions, to link to this page, maybe link to top, too
 * [`str8 osi::path`](https://github.com/alec101/OSInteraction/wiki/osi-members-and-functions#str8-osipath)
 * [`uint64_t osi::present`](https://github.com/alec101/OSInteraction/wiki/osi-members-and-functions#uint64_t-osipresent)
 * [`uint64_t osi::eventTime`](https://github.com/alec101/OSInteraction/wiki/osi-members-and-functions#uint64_t-osieventtime)
+* [`chainList osi::glRenderers`]()
+* [`osiRenderer *glr`]()
 
 ###Functions
 
@@ -23,7 +25,10 @@ LIST GOES HERE for functions, to link to this page, maybe link to top, too
 * [`void osi::getMicrosecs(uint64 *out)`](https://github.com/alec101/OSInteraction/wiki/osi-members-and-functions#void-osigetmicrosecsuint64-out)
 * [`void osi::getMillisecs(uint64 *out)`](https://github.com/alec101/OSInteraction/wiki/osi-members-and-functions#void-osigetmillisecsuint64-out)
 * [`void osi::exit(int retVal)`](https://github.com/alec101/OSInteraction/wiki/osi-members-and-functions#void-osiexitint-retval)
-
+* [`osiRenderer *assignRenderer(osiWindow *w)`]()
+* [`osiRenderer *createRendererMon(osiMonitor *m)`]()
+* [`osiRenderer *createRendererWin(osiWindow *w)`]()
+* [`void delRenderer(osiRenderer *)`]()
 
 
 
@@ -52,6 +57,20 @@ This variable and every variable that is updated using osi.getNanosecs() will re
 
 Holds the time when the last message or event was received from the operating system, in milliseconds. It is highly used internally by osi - not much use for it otherwise.
 
+-
+### `chainList osi::glRenderers`
+
+  Each renderer when is created, is added in this list of chainList nodes. * `osi.glRenderers.nrNodes` is the number of created renderers that osi can use.
+
+### `osiRenderer *glr`
+
+  Currently active renderer (the osi.glMakeCurrent() one). This can be null, meaning there's no renderer active.
+
+
+
+
+
+-
 -
 ##osinteraction functions
 
@@ -106,6 +125,22 @@ WIP: glMakeCurrent will be expanded to work with pixel buffers, not only windows
 -
 ### `void osi::exit(int retVal)`
   Basically the normal exit(int) function, but on some operating systems it is named differently, so calling this function will make life easier
+
+### `osiRenderer *assignRenderer(osiWindow *w)`
+Create or assign a renderer to selected window, using current settings from `osi.settings`. Returns a pointer to the renderer or null if failed, somehow. Assign renderer is used internally by the window creator, to assign a renderer to the window, based on the current settings from `osi.settings`. This function might be flagged as internal, and made private in the future, because when using/creating custom renderers, this function is not used at all.
+
+### `osiRenderer *createRendererMon(osiMonitor *m)`
+Create a custom renderer, that will surely work on selected monitor. Returns the created renderer, or null if failed. Before creating a renderer, you can check/set [`osi.settings`](https://github.com/alec101/OSInteraction/wiki/osi::settings) to define what parameters the renderer should have. These are mainly standard OpenGL settings.
+
+This is the main function to use when creating custom renderers that are not yet assigned to any window / no window is assigned to it.
+
+-
+### `osiRenderer *createRendererWin(osiWindow *w)`
+WIP create a custom renderer, that will be asigned to specified window WIP
+
+-
+### `void delRenderer(osiRenderer *)`
+Deletes the specified renderer and makes shoure that windows and monitors that used it, know about it.
 
 -
 ### `osi::createGLwindow(osiWindow *w, osiMonitor *m, const char *name, int dx, int dy, int8 mode, int16 freq= 0)`
