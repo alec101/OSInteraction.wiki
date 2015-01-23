@@ -2,6 +2,9 @@ LIST GOES HERE for functions, to link to this page, maybe link to top, too
 
 ##osinteraction member variables
 
+### [`osiSettings osi::settings`](!!!!!!!)
+### [`osiFlags osi::flags`](!!!!!!!)
+
 ### `str8 osi::cmdLine`
 The full program command line string, untouched. Same as calling GetCommandLine() under Windows, but on the other systems, it is not that easy to get, therefore this was placed in osinteraction. The string internal format is UTF8, `cmdLine.d` is the string's buffer (uint8_t).
 
