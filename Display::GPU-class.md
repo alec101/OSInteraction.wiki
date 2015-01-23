@@ -2,7 +2,7 @@ This class is purely informal, but knowing where to create a renderer is somethi
 
 Rant:
 
-If GPU information would be supplied by OpenGL somehow and maybe monitor information too (a simple monitor position would do), that would've saved countless hours of research, headaches, etc, because this simple information is one of the hardest to acquire. In windows GPU info is get using direct3D, in Linux is easier, using XRandR extension and under MacOS, this info is pretty much unavailable - some code is there, but 100% I am not shoure that it works - further tests must be done and i lack a proper Mac.
+If GPU information would be supplied by OpenGL somehow and maybe monitor information too (a simple monitor position would do), that would've saved countless hours of research, headaches, etc, because this simple information is one of the hardest to acquire. In windows GPU info is get using direct3D, in Linux is easier, using XRandR extension and under MacOS, this info is pretty much unavailable - some code is there, but 100% I am not sure that it works - further tests must be done and i lack a proper Mac.
 
 ## osiGPU class members
 
