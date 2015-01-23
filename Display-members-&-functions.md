@@ -1,16 +1,16 @@
 ## osiDisplay member variables
-* [`int16 nrMonitors`]()
-* [`int16 vx0, vy0, vdx, vdy`]()
-* [`osiMonitor *monitor array`]()
-* [`osiMonitor *primary`]()
+* [`int16 nrMonitors`](https://github.com/alec101/OSInteraction/wiki/Display-members-&-functions#short-nrmonitors)
+* [`int16 vx0, vy0, vdx, vdy`](https://github.com/alec101/OSInteraction/wiki/Display-members-&-functions#short-vx0-vy0-vdx-vdy)
+* [`osiMonitor *monitor array`](https://github.com/alec101/OSInteraction/wiki/Display-members-&-functions#osimonitor-monitor-array)
+* [`osiMonitor *primary` pointer](https://github.com/alec101/OSInteraction/wiki/Display-members-&-functions#osimonitor-primary)
 
 ## osiDisplay functions
-* [`void populate()`]()
-* [`bool changeRes(osiMonitor *m, int16 dx, int16 dy, int16 freq= 0)`]()
-* [`void restoreRes(osiMonitor *m)`]()
-* [`void restoreAllRes()`]()
-* [`bool changePrimary(int16 dx, int16 dy, int16 freq= 0)`]()
-* [`void restorePrimary()`]()
+* [`void populate()`](https://github.com/alec101/OSInteraction/wiki/Display-members-&-functions#void-populate)
+* [`bool changeRes(osiMonitor *m, int16 dx, int16 dy, int16 freq= 0)`](https://github.com/alec101/OSInteraction/wiki/Display-members-&-functions#bool-changeresosimonitor-m-int16-dx-int16-dy-int16-freq-0)
+* [`void restoreRes(osiMonitor *m)`](https://github.com/alec101/OSInteraction/wiki/Display-members-&-functions#void-restoreresosimonitor-m)
+* [`void restoreAllRes()`](https://github.com/alec101/OSInteraction/wiki/Display-members-&-functions#void-restoreallres)
+* [`bool changePrimary(int16 dx, int16 dy, int16 freq= 0)`](https://github.com/alec101/OSInteraction/wiki/Display-members-&-functions#bool-changeprimaryint16-dx-int16-dy-int16-freq-0)
+* [`void restorePrimary()`](https://github.com/alec101/OSInteraction/wiki/Display-members-&-functions#void-restoreprimary)
 
 
 ## osiDisplay member variables
