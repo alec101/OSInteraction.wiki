@@ -67,7 +67,7 @@ If the selected resolution is a new resolution, changeRes() will update osi.disp
 ### `void restoreAllRes()`
 Restores all monitors on the system to their original resolution (if they have been changed). It calls restoreRes() for each monitor.
 
-- 
+-
 ### `bool changePrimary(int16 dx, int16 dy, int16 freq= 0)`
 Change resolution for the primary monitor. It calls changeRes() with the specified values, for osi.primWin and osi.display.monitor[] that has **isPrimary** set to true.
 
