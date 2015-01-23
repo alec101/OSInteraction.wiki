@@ -19,6 +19,13 @@ Holds the time when the last message or event was received from the operating sy
 ### void OSInteraction::swapPrimaryBuffers()
   Swaps front and back buffers of the primary window (osi.win[0] or osi.primWin). Calls osi.swapBuffers(osi.primWin).
 
+
+### void osinteraction::glMakeCurrent(renderer, window) (in the future a pixel buffer too)
+  Sets the OpenGL renderer (or context) to draw on specified window. Can be set to NULL to clear any currently assigned renderer - any call to OpenGL functions will not work anymore.
+
+* _OSIWindow *w_ - The window that will be the focus of OpenGL. Each window is assigned renderer (context) when it's created. It is a WIP to automate just 1 renderer per graphics card.
+
+
 ###bool checkMSG()
  This is one of the most important functions that must be called in the main program loop, or in a separate thread that does something similar, in order to **check and manage all system messages / events**.
 
