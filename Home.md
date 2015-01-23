@@ -27,7 +27,7 @@ The 'core' of this project. General functions, OpenGL functions that have OS spe
 * [present](https://github.com/alec101/OSInteraction/wiki/OSInteraction::present-&-OSInteraction::eventTime)
 * [eventTime](https://github.com/alec101/OSInteraction/wiki/OSInteraction::present-&-OSInteraction::eventTime)
 * [flags struct](https://github.com/alec101/OSInteraction/wiki/OSInteraction::flags-struct)
-* [glRenderers, *glr]()
+* [glRenderers, *glr](https://github.com/alec101/OSInteraction/wiki/osiRenderer-and-renderer-related)
 
 ###Member functions
 * [checkMSG()](https://github.com/alec101/OSInteraction/wiki/OSInteraction-member-functions-1)
@@ -52,10 +52,10 @@ The 'core' of this project. General functions, OpenGL functions that have OS spe
 * [bool glMakeCurrent(OSIWindow *w)](https://github.com/alec101/OSInteraction/wiki/OSInteraction::glMakeCurrent(OSIWindow-*w))
 * bool glCreateRenderer(OSIWindow *w) WIP
 * bool glDestroyRenderer(OSIWindow *w) WIP
-* [osiRenderer *assignRenderer(osiWindow *w)]()
-* [osiRenderer *createRendererMon(osiMonitor *m)]()
-* [osiRenderer *createRendererWin(osiWindow *w)]()
-* [void delRenderer(osiRenderer *)]()
+* [osiRenderer *assignRenderer(osiWindow *w)](https://github.com/alec101/OSInteraction/wiki/osiRenderer-and-renderer-related)
+* [osiRenderer *createRendererMon(osiMonitor *m)](https://github.com/alec101/OSInteraction/wiki/osiRenderer-and-renderer-related)
+* [osiRenderer *createRendererWin(osiWindow *w)](https://github.com/alec101/OSInteraction/wiki/osiRenderer-and-renderer-related)
+* [void delRenderer(osiRenderer *)](https://github.com/alec101/OSInteraction/wiki/osiRenderer-and-renderer-related)
 
 -
 -
