@@ -2,6 +2,18 @@ LIST GOES HERE for functions, to link to this page, maybe link to top, too
 
 ##osinteraction member variables
 
+### `str8 osi::cmdLine` - UTF8 string
+
+The full program command line string, untouched. Same as calling GetCommandLine() under Windows, but on the other systems, it is not that easy to get, therefore this was placed in osinteraction.
+
+### `int osi::argc` and `char **osi::argv` - argv[] is UTF8 string
+
+Basically cloning the `main(int argc, char **argv)` parameters. Under windows, the main function transforms into `WinMain(blabla wayDifferentParameters)`, therefore, your program can't rely on the `main(argc, **argv)` parameters. Using `osi.argc` and `**osi.argv`, ensures that your code will be the same on all operating systems.
+
+### `str8 osi::path` - UTF8 string
+This is the program path, might come in handy.
+
+-
 ### `uint64_t osi::present`
 Holds 'present time', in nanoseconds, since system start (i think...) which is updated when calling osi.checkMSG(). This variable is highly used by internal osi functions.
 
