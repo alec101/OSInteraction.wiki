@@ -2,7 +2,7 @@
 
  This subclass holds every characteristics of an OpenGL window. There is an array of 64 osiWindow classes in osi. Any of these osiWindows can be used to create a oGL window.
 
-The first window that is created is auto-set to be the primary program window. 'osi.primWin' will point to this primary window, once it is created
+The first window that is created is auto-set to be the primary program window. `osi.primWin` will point to this primary window, once it is created
 
 
 ###osiWindow class members
