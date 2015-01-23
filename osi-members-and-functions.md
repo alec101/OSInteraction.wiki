@@ -12,15 +12,17 @@ This variable and every variable that is updated using osi.getNanosecs() will re
 Holds the time when the last message or event was received from the operating system, in milliseconds. It is highly used internally by osi - not much use for it otherwise.
 
 
-### `osi.glSwapBuffers(osiRenderer *r, osiWindow *w)`
-  Swaps the front and back buffers of the specified window. This function has different names and parameters under each operating system, therefore it is handled by OSi.
+##osinteraction functions
 
-* _OSIWindow *w_ - The window that will swap buffers.
+### `osi.glSwapBuffers(osiWindow *w)`
+  Swaps the front and back buffers of the specified window. This function has different names and parameters under each operating system, therefore it is handled by osi.
 
-### void OSInteraction::swapPrimaryBuffers()
-  Swaps front and back buffers of the primary window (osi.win[0] or osi.primWin). Calls osi.swapBuffers(osi.primWin).
+* `osiWindow *w` - The window that will swap buffers.
 
+### `void OSInteraction::swapPrimaryBuffers()`
+  Swaps front and back buffers of the primary window (osi.primWin). Calls osi.swapBuffers(osi.primWin).
 
+-
 ### void osinteraction::glMakeCurrent(renderer, window) (in the future a pixel buffer too)
   Sets the OpenGL renderer (or context) to draw on specified window. Can be set to NULL to clear any currently assigned renderer - any call to OpenGL functions will not work anymore.
 
