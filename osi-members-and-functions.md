@@ -10,8 +10,8 @@ LIST GOES HERE for functions, to link to this page, maybe link to top, too
 * [`str8 osi::path`](https://github.com/alec101/OSInteraction/wiki/osi-members-and-functions#str8-osipath)
 * [`uint64_t osi::present`](https://github.com/alec101/OSInteraction/wiki/osi-members-and-functions#uint64_t-osipresent)
 * [`uint64_t osi::eventTime`](https://github.com/alec101/OSInteraction/wiki/osi-members-and-functions#uint64_t-osieventtime)
-* [`chainList osi::glRenderers`]()
-* [`osiRenderer *glr`]()
+* [`chainList osi::glRenderers`](https://github.com/alec101/OSInteraction/wiki/osi-members-and-functions#chainlist-osiglrenderers)
+* [`osiRenderer *glr`](https://github.com/alec101/OSInteraction/wiki/osi-members-and-functions#osirenderer-glr)
 
 ###Functions
 
@@ -25,10 +25,10 @@ LIST GOES HERE for functions, to link to this page, maybe link to top, too
 * [`void osi::getMicrosecs(uint64 *out)`](https://github.com/alec101/OSInteraction/wiki/osi-members-and-functions#void-osigetmicrosecsuint64-out)
 * [`void osi::getMillisecs(uint64 *out)`](https://github.com/alec101/OSInteraction/wiki/osi-members-and-functions#void-osigetmillisecsuint64-out)
 * [`void osi::exit(int retVal)`](https://github.com/alec101/OSInteraction/wiki/osi-members-and-functions#void-osiexitint-retval)
-* [`osiRenderer *assignRenderer(osiWindow *w)`]()
-* [`osiRenderer *createRendererMon(osiMonitor *m)`]()
-* [`osiRenderer *createRendererWin(osiWindow *w)`]()
-* [`void delRenderer(osiRenderer *)`]()
+* [`osiRenderer *assignRenderer(osiWindow *w)`](https://github.com/alec101/OSInteraction/wiki/osi-members-and-functions#osirenderer-assignrendererosiwindow-w)
+* [`osiRenderer *createRendererMon(osiMonitor *m)`](https://github.com/alec101/OSInteraction/wiki/osi-members-and-functions#osirenderer-createrenderermonosimonitor-m)
+* [`osiRenderer *createRendererWin(osiWindow *w)`](https://github.com/alec101/OSInteraction/wiki/osi-members-and-functions#osirenderer-createrendererwinosiwindow-w)
+* [`void delRenderer(osiRenderer *)`](https://github.com/alec101/OSInteraction/wiki/osi-members-and-functions#void-delrendererosirenderer-)
 
 
 
