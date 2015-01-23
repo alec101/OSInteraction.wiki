@@ -16,18 +16,19 @@
 ## osiDisplay member variables
 
 -
-* `short nrMonitors`
+### `short nrMonitors`
 The number of monitors found on the system. osi.display.monitor[] array size depends on this number. Use this variable, but **do not change it**.
 
 -
-* `short vx0, vy0, vdx, vdy`
+### `short vx0, vy0, vdx, vdy`
 The size of the virtual desktop. _vdx_ is the width and _vdy_ the height. _vx0_ and _vy0_ are leftmost and bottommost points of the virtual desktop. Every monitor position is inside the virtual desktop boundaries.
 
 -
-* `osiMonitor *monitor array`
+### `osiMonitor *monitor array`
 All the monitor data is stored in this array of OSIMonitor structs. The size of the array is osi.display.nrMonitors. Check [osiDisplay::osiIMonitor struct](https://github.com/alec101/OSInteraction/wiki/OSIMonitor-struct) for description on each member.
 
-* `osiMonitor *primary`
+-
+### `osiMonitor *primary`
 This will point to the osiMonitor that is the primary monitor (usually the monitor that is on position 0x, 0y)
 
 
