@@ -25,7 +25,7 @@ The size of the virtual desktop. _vdx_ is the width and _vdy_ the height. _vx0_ 
 
 -
 ### `osiMonitor *monitor array`
-All the monitor data is stored in this array of OSIMonitor structs. The size of the array is osi.display.nrMonitors. Check [osiDisplay::osiIMonitor struct](https://github.com/alec101/OSInteraction/wiki/OSIMonitor-struct) for description on each member.
+All the monitor data is stored in this array of OSIMonitor structs. The size of the array is osi.display.nrMonitors. Check [osiDisplay::osiIMonitor class](https://github.com/alec101/OSInteraction/wiki/Display::Monitor-class) for description on each member.
 
 -
 ### `osiMonitor *primary`
