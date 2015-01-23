@@ -1,13 +1,12 @@
 LIST GOES HERE for functions, to link to this page, maybe link to top, too
 
+##osinteraction member variables
+
 ### `uint64 osi.present`
-
-###osi.present
-type: unsigned long long (64 bit)
-
 Holds 'present time', in nanoseconds, since system start (i think...) which is updated when calling osi.checkMSG(). This variable is highly used by internal osi functions.
 
 This variable and every variable that is updated using osi.getNanosecs() will reset every year or so... no precise calculations were done...
+
 ###osi.eventTime
 type: unsigned long long (64 bit)
 
