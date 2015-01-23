@@ -64,7 +64,7 @@ WIP: glMakeCurrent will be expanded to work with pixel buffers, not only windows
 * [MAC] - using mach.h
 
 -
-###void osi::exit(int retVal)
+### `void osi::exit(int retVal)`
   Basically the normal exit(int) function, but on some operating systems it is named differently, so calling this function will make life easier
 
 -
