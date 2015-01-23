@@ -11,11 +11,8 @@ Under Windows, this function initializes Direct Input, as it needs some function
 
 Under Mac, init() starts-up the API that handles all the HIDs.
 
-
+-
 ##void populate(bool scanMouseKeyboard= false)
-
-Overview
---------
 
 This is a vital function for OSi, as it scans for every HID that is attached to the system.
 
@@ -25,14 +22,26 @@ It is advised to scan for HID hot-plugs only when a game is in a menu or somethi
 
 After `in.populate()` is called, `in.nr` struct holds all the number of joysticks/gamepads/gamewheels that were found on the system and any one of them can be activated (or all of them...): `in.j[0].activate()` activates joystick 0, signaling OSi to update it's internal values.
 
--
--
+Under the hood:
+
 Under Windows, there is a very useful system message that is used to auto call in.populate(), so hot-plugging works under Windows, same with Macs. Linux does not have such a simple message, unfortunately, and it takes forever to scan for new HIDs... this is the only downside Linux has, i found.
 
+-
+##void update()
 
+Calling this function, updates all the HIDs **that are active**. If the mouse or keyboard are in a different mode than 1, this function updates their internal values too.
+
+This function **should be placed in the main program loop** or on a different thread that only updates human-interface-devices.
+
+
+
+
+
+
+
+
+-
 ##void Input::resetPressedButtons()
-
-Overview
 
 This function can be called to reset every HID's buttons that is handled by OSi. It is auto-called when the program loses focus (alt-tab / cmd/tab or something similar).
 
