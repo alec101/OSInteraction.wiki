@@ -56,7 +56,8 @@ The 'core' of this project. General functions, OpenGL functions that have OS spe
 * [osiRenderer *createRendererWin(osiWindow *w)]()
 * [void delRenderer(osiRenderer *)]()
 
-
+-
+-
 ## osiDisplay
 
 ###Overview
@@ -80,6 +81,8 @@ It handles everything about monitors - number of monitors, resolutions each moni
 * [void restorePrimary()](https://github.com/alec101/OSInteraction/wiki/OSDisplay::changeRes(..)-Resolution-change-functions)
 * bool isRendererInUse(uint glRender) WIP
 
+-
+-
 ## osiInput
 
 ###Overview
