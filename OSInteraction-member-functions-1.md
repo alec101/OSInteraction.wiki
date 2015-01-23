@@ -32,6 +32,6 @@
 
 
 ###void exit(int retVal)
-  Basically the normal exit(int) function, but on some operating systems it is named differently, so calling this function will make life easyer
+  Basically the normal exit(int) function, but on some operating systems it is named differently, so calling this function will make life easier
 
 
