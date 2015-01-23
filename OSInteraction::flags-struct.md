@@ -17,4 +17,8 @@ This flag is set to true when the 'x' (close) button is pressed on any program w
 **true:** - a keyboard key is pressed (any key)
 ###flags.buttonPress
 **true:** - a mouse button is pressed (any button)
+###flags.HIDlostConnection
+**true:** - one of the joysticks/gamepads/gamewheels lost physical connection (unplug)- a rescan with in.populate() should be done in this case - a rearrange of the used HIDs - etc
+###flags.windowResized
+**true:** - signals that one of the windows was resized. A check to each used windows should be made and a resize of the OpenGL drawing area should be made (aspect ratio, etc)
 
