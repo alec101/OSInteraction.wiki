@@ -2,16 +2,16 @@ LIST GOES HERE for functions, to link to this page, maybe link to top, too
 
 ##osinteraction member variables
 
-### `str8 osi::cmdLine` - UTF8 string
+### `str8 osi::cmdLine`
+The full program command line string, untouched. Same as calling GetCommandLine() under Windows, but on the other systems, it is not that easy to get, therefore this was placed in osinteraction. The string internal format is UTF8, `cmdLine.d` is the string's buffer (uint8_t).
 
-The full program command line string, untouched. Same as calling GetCommandLine() under Windows, but on the other systems, it is not that easy to get, therefore this was placed in osinteraction.
+-
+### `int osi::argc` and `char **osi::argv`
+Basically cloning the `main(int argc, char **argv)` parameters. Under windows, the main function transforms into `WinMain(blabla wayDifferentParameters)`, therefore, your program can't rely on the `main(argc, **argv)` parameters. Using `osi.argc` and `**osi.argv`, ensures that your code will be the same on all operating systems. Each osi.argv[] format is UTF-8.
 
-### `int osi::argc` and `char **osi::argv` - argv[] is UTF8 string
-
-Basically cloning the `main(int argc, char **argv)` parameters. Under windows, the main function transforms into `WinMain(blabla wayDifferentParameters)`, therefore, your program can't rely on the `main(argc, **argv)` parameters. Using `osi.argc` and `**osi.argv`, ensures that your code will be the same on all operating systems.
-
-### `str8 osi::path` - UTF8 string
-This is the program path, might come in handy.
+-
+### `str8 osi::path`
+This is the program path, might come in handy. You can access `path.d` which is the str8 class's internal buffer (uint8_t), UTF-8 format.
 
 -
 ### `uint64_t osi::present`
