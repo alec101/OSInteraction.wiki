@@ -53,7 +53,9 @@ WIP: glMakeCurrent will be expanded to work with pixel buffers, not only windows
   Sets the program icon. This function must be called before any window is created. There's the option to set the window icon with osiWindow::setIcon(fileName) function too, for each window, after it's created. The only supported image files are PNG and TGA (atm), with internal formats RGB 24bit or RGBA 32bit.
 
 -
-### `void osi::getNanosecs(uint64 *out) / void getMicrosecs(uint64 *out) / void getMillisecs(uint64 *out)`
+### `void osi::getNanosecs(uint64 *out)`
+### `void osi::getMicrosecs(uint64 *out)`
+### `void osi::getMillisecs(uint64 *out)`
   These functions return current time in nanoseconds / microseconds / milliseconds, since system start. Very fast and precise functions.
 
  Under the hood:
