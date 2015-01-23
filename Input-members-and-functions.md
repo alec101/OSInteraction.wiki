@@ -29,3 +29,12 @@ After `in.populate()` is called, `in.nr` struct holds all the number of joystick
 -
 Under Windows, there is a very useful system message that is used to auto call in.populate(), so hot-plugging works under Windows, same with Macs. Linux does not have such a simple message, unfortunately, and it takes forever to scan for new HIDs... this is the only downside Linux has, i found.
 
+
+##void Input::resetPressedButtons()
+
+Overview
+
+This function can be called to reset every HID's buttons that is handled by OSi. It is auto-called when the program loses focus (alt-tab / cmd/tab or something similar).
+
+
+
