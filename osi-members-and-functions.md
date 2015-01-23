@@ -2,9 +2,12 @@ LIST GOES HERE for functions, to link to this page, maybe link to top, too
 
 ##osinteraction member variables
 
-### [`osiSettings osi::settings`](https://github.com/alec101/OSInteraction/wiki/osi::settings)
-### [`osiFlags osi::flags`](https://github.com/alec101/OSInteraction/wiki/osi::flags-struct)
-### [`osiWindow osi::win[64]`](https://github.com/alec101/OSInteraction/wiki/osi::win%5B%5D)
+* [`osiSettings osi::settings`](https://github.com/alec101/OSInteraction/wiki/osi::settings)
+* [`osiFlags osi::flags`](https://github.com/alec101/OSInteraction/wiki/osi::flags-struct)
+* [`osiWindow osi::win[64]`](https://github.com/alec101/OSInteraction/wiki/osi::win%5B%5D)
+
+
+
 -
 ### `str8 osi::cmdLine`
 The full program command line string, untouched. Same as calling GetCommandLine() under Windows, but on the other systems, it is not that easy to get, therefore this was placed in osinteraction. The string internal format is UTF8, `cmdLine.d` is the string's buffer (uint8_t).
