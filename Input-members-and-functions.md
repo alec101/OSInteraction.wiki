@@ -1,9 +1,9 @@
 
 
 
-string mode1Name, mode2Name, string mode3Name
--------------------------------------------
-
+### `str8 mode1Name`
+### `str8 mode2Name`
+### `str8 mode3Name`
 These strings hold the driver name for Joysticks type of HIDs (including gamepads and gamewheels).
 
 Under windows, mode 2 is Direct Input and mode 3 is XInput. Mode 1 works on all systems (disabled atm on windows, as winmm uses Direct Input at core), it is the 'system default' driver. If in the future a new driver is found for Linux or Mac, it will be implemented and it's name will be held in these strings.
