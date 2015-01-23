@@ -2,30 +2,30 @@ LIST GOES HERE for functions, to link to this page, maybe link to top, too
 
 ##osinteraction member variables
 
-### `osi.present` type `uint64_t`
+### `uint64_t osi::present`
 Holds 'present time', in nanoseconds, since system start (i think...) which is updated when calling osi.checkMSG(). This variable is highly used by internal osi functions.
 
 This variable and every variable that is updated using osi.getNanosecs() will reset every year or so... no precise calculations were done...
 
 -
-### `osi.eventTime` type `uint64_t`
+### `uint64_t osi::eventTime`
 
 Holds the time when the last message or event was received from the operating system, in milliseconds. It is highly used internally by osi - not much use for it otherwise.
 
 -
 ##osinteraction functions
 
-### `osi.glSwapBuffers(osiWindow *w)`
+### `osi::glSwapBuffers(osiWindow *w)`
   Swaps the front and back buffers of the specified window. This function has different names and parameters under each operating system, therefore it is handled by osi.
 
 * `osiWindow *w` - The window that will swap buffers.
 
 -
-### `void OSInteraction::swapPrimaryBuffers()`
+### `void osi::swapPrimaryBuffers()`
   Swaps front and back buffers of the primary window (osi.primWin). Calls osi.swapBuffers(osi.primWin).
 
 -
-### `void osinteraction::glMakeCurrent(osiRenderer *r, osiWindow *)`
+### `void osi::glMakeCurrent(osiRenderer *r, osiWindow *)`
   Sets the OpenGL renderer (or context) to draw on specified window. Can be set to NULL to clear any currently assigned renderer - any call to OpenGL functions will not work anymore.
 
 * `osiRenderer *r` - The renderer that will be made the currently active renderer
