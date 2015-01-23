@@ -65,13 +65,12 @@ The 'core' of this project. General functions, OpenGL functions that have OS spe
 It handles everything about monitors - number of monitors, resolutions each monitor supports, frequencies, position on the 'virtual desktop' and functions to change monitor resolution.
 
 ###Members
-* [short nrMonitors](https://github.com/alec101/OSInteraction/wiki/OSinteraction::OSIDisplay-osi.display-subclass)
-* short nrCards WIP
+* [int16 nrMonitors](https://github.com/alec101/OSInteraction/wiki/OSinteraction::OSIDisplay-osi.display-subclass)
+* [int16 nrGPUs](!!!!!!!!!!!)
+* [osiGPU *GPU](!!!!!!!!)
 * [short vx0, vy0, vdx, vdy](https://github.com/alec101/OSInteraction/wiki/OSinteraction::OSIDisplay-osi.display-subclass)
 * [osiMonitor *monitor](https://github.com/alec101/OSInteraction/wiki/OSIMonitor-struct)
 * [osiMonitor *primary](https://github.com/alec101/OSInteraction/wiki/OSinteraction::OSIDisplay-osi.display-subclass)
-* chainList renderer WIP
-* Renderer rData WIP
 
 ###Member functions
 * [void populate(OSInteraction *t)](https://github.com/alec101/OSInteraction/wiki/OSIDisplay::populate())
