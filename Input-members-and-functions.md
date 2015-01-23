@@ -23,35 +23,31 @@ total number of gamepads that were found.
 total number of gamewheels that were found.
 
 ### `nr.jOS`
- number of mode 1 joysticks that were found (`in.j[0-7]`).
+ number of mode 1 joysticks that were found (`in.j[0-7]`). System driver (linux+mac, windows has none atm).
 
 ### `nr.gpOS`
- number of mode 1 gamepads that were found (`in.gp[0-7]`).
+ number of mode 1 gamepads that were found (`in.gp[0-7]`). System driver (linux+mac, windows has none atm).
 
 ### `nr.gwOS`
- number of mode 1 gamewheels that were found (`in.gw[0-7]`).
-
-Under Windows, mode 2 joysticks/pads/wheels are found/managed using Direct Input.
+number of mode 1 gamewheels that were found (`in.gw[0-7]`). System driver (linux+mac, windows has none atm).
 
 ### `nr.jT2`
- number of mode 2 joysticks that were found (`in.j[8-15]`).
+ number of mode 2 joysticks that were found (`in.j[8-15]`). DirectInput driver.
 
 ### `nr.gpT2`
- number of mode 2 gamepads that were found (`in.gp[8-15]`).
+ number of mode 2 gamepads that were found (`in.gp[8-15]`). DirectInput driver.
 
 ### `nr.gwT2`
- number of mode 2 gamewheels that were found (`in.gw[8-15]`).
-
-Under Windows, mode 3 joysticks/pads/wheels are found/managed using XInput
+ number of mode 2 gamewheels that were found (`in.gw[8-15]`). DirectInput driver.
 
 ### `nr.jT3`
- number of mode 3 joysticks that were found (`in.j[16-19]`).
+number of mode 3 joysticks that were found (`in.j[16-19]`). XInput driver.
 
 ### `nr.gpT3`
- number of mode 3 gamepads that were found (`in.gp[16-19]`).
+number of mode 3 gamepads that were found (`in.gp[16-19]`). XInput driver.
 
 ### `nr.gwT3`
- number of mode 3 gamewheels that were found (`in.gw[16-19]`).
+number of mode 3 gamewheels that were found (`in.gw[16-19]`). XInput driver.
 
 -
 ### `struct _Kv Kv`
@@ -60,6 +56,9 @@ This structure holds keyboard key codes. It is used in combination with the Keyb
 It is defined in osiInput.h and Kv.populate() is found in osiChar.cpp
 
 -
+-
+## osiInput functions
+
 ### `osiInput::init()`
 This function must be called after a main window was created. It initializes all the HIDs and drivers that Input class uses. By default, the mouse mode and keyboard mode are set to be updated using system events, or messages. This mode is the only mode that works on all operating systems.
 
@@ -72,8 +71,7 @@ Under the hood:
 [MacOS] -init() starts-up the API that handles all the HIDs.
 
 -
-##void populate(bool scanMouseKeyboard= false)
-
+### `void populate(bool scanMouseKeyboard= false)`
 This is a vital function for OSi, as it scans for every HID that is attached to the system.
 
 It is possible to call this function every second or so, to scan for joystick hot-plugs, but unfortunately, some drivers (Direct Input and Linux `dev/jsXX` method) take a VERY long time to scan for HIDs.
@@ -87,22 +85,13 @@ Under the hood:
 Under Windows, there is a very useful system message that is used to auto call in.populate(), so hot-plugging works under Windows, same with Macs. Linux does not have such a simple message, unfortunately, and it takes forever to scan for new HIDs... this is the only downside Linux has, i found.
 
 -
-##void update()
-
+### `void update()`
 Calling this function, updates all the HIDs **that are active**. If the mouse or keyboard are in a different mode than 1, this function updates their internal values too.
 
 This function **should be placed in the main program loop** or on a different thread that only updates human-interface-devices.
 
-
-
-
-
-
-
-
 -
-##void Input::resetPressedButtons()
-
+### `void Input::resetPressedButtons()`
 This function can be called to reset every HID's buttons that is handled by OSi. It is auto-called when the program loses focus (alt-tab / cmd/tab or something similar).
 
 
