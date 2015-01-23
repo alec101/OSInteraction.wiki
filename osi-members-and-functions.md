@@ -34,7 +34,7 @@ Holds the time when the last message or event was received from the operating sy
 WIP: glMakeCurrent will be expanded to work with pixel buffers, not only windows
 
 -
-### `bool checkMSG()`
+### `bool osi::checkMSG()`
  This is one of the most important functions that must be called in the main program loop, or in a separate thread that does something similar, in order to **check and manage all system messages / events**.
 
  Calling checkMSG() **updates mouse & keyboard** data (keys pressed, mouse position, everything) when in mode 1 (default).  
@@ -49,11 +49,11 @@ WIP: glMakeCurrent will be expanded to work with pixel buffers, not only windows
 * [MAC] - calls processMSG(), which is a OSX specific function that checks for events sent by the system, and handles all of then it is located in OScocoa.mm, as it uses some Objective-C calls (unavoidable, unfortunately)
 
 -
-### `void setProgramIcon(const char *file)`
+### `void osi::setProgramIcon(const char *file)`
   Sets the program icon. This function must be called before any window is created. There's the option to set the window icon with osiWindow::setIcon(fileName) function too, for each window, after it's created. The only supported image files are PNG and TGA (atm), with internal formats RGB 24bit or RGBA 32bit.
 
 -
-### `void getNanosecs(uint64 *out) / void getMicrosecs(uint64 *out) / void getMillisecs(uint64 *out)`
+### `void osi::getNanosecs(uint64 *out) / void getMicrosecs(uint64 *out) / void getMillisecs(uint64 *out)`
   These functions return current time in nanoseconds / microseconds / milliseconds, since system start. Very fast and precise functions.
 
  Under the hood:
@@ -62,11 +62,11 @@ WIP: glMakeCurrent will be expanded to work with pixel buffers, not only windows
 * [MAC] - using mach.h
 
 -
-###void exit(int retVal)
+###void osi::exit(int retVal)
   Basically the normal exit(int) function, but on some operating systems it is named differently, so calling this function will make life easier
 
 -
-### `createGLwindow(osiWindow *w, osiMonitor *m, const char *name, int dx, int dy, int8 mode, int16 freq= 0)`
+### `osi::createGLwindow(osiWindow *w, osiMonitor *m, const char *name, int dx, int dy, int8 mode, int16 freq= 0)`
 One of the key functions in any program that is using osi. It creates an OpenGL window on a specified monitor. The window can be any type and size.
 
 * `osiWindow w` - Specify a Window class that will hold all the needed data. Any `osi.win[_n_]` will do, as long as it is not already in use. The first window that is created, will be flagged as the primary window, and `osi.primWin` will point to it.
